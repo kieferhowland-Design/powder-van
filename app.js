@@ -1,6 +1,7 @@
 (() => {
 "use strict";
-const S = window.STOPS, CHECK = window.CHECKLIST;
+const S = window.STOPS, CHECK = window.CHECKLIST, W = window.WATCH || [], ALL = S.concat(W);
+const isWatch = s => W.includes(s);
 const API = "https://api.open-meteo.com/v1/forecast";
 const KEY = { fc: "pv.forecast", unit: "pv.unit", slide: "pv.slide", checks: "pv.checks" };
 const store = {
@@ -28,7 +29,7 @@ const windTxt = k => Math.round(unit === "in" ? k / 1.609 : k) + (unit === "in" 
 async function loadForecast() {
   fcState = "loading"; renderPowder();
   const q = new URLSearchParams({
-    latitude: S.map(s => s.lat).join(","), longitude: S.map(s => s.lon).join(","), elevation: S.map(s => s.elev).join(","),
+    latitude: ALL.map(s => s.lat).join(","), longitude: ALL.map(s => s.lon).join(","), elevation: ALL.map(s => s.elev).join(","),
     daily: "snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max",
     past_days: "2", forecast_days: "7", timezone: "auto"
   });
@@ -38,7 +39,7 @@ async function loadForecast() {
     if (!r.ok) throw new Error("HTTP " + r.status);
     let j = await r.json(); if (!Array.isArray(j)) j = [j];
     const byId = {};
-    S.forEach((s, i) => { const d = j[i].daily; byId[s.id] = { snow: d.snowfall_sum.map(v => v || 0), tmax: d.temperature_2m_max, tmin: d.temperature_2m_min, wind: d.wind_speed_10m_max }; });
+    ALL.forEach((s, i) => { const d = j[i].daily; byId[s.id] = { snow: d.snowfall_sum.map(v => v || 0), tmax: d.temperature_2m_max, tmin: d.temperature_2m_min, wind: d.wind_speed_10m_max }; });
     fc = { fetchedAt: Date.now(), days: j[0].daily.time, byId };
     store.set(KEY.fc, fc); fcState = "live";
   } catch (e) { fcState = fc ? "cached" : "failed"; }
@@ -52,7 +53,7 @@ function stats(id) {
     lo: Math.min(...f.tmin.slice(TODAY, TODAY + 3)), hi: Math.max(...f.tmax.slice(TODAY, TODAY + 3)), wind: Math.max(...f.wind.slice(TODAY, TODAY + 3)) };
 }
 const flag = cm => cm >= 15 ? ["storm", "Storm coming"] : cm >= 5 ? ["refresh", "Refresh"] : ["dry", "Dry spell"];
-const maxBar = () => fc ? Math.max(5, ...S.map(s => Math.max(...fc.byId[s.id].snow))) : 5;
+const maxBar = () => fc ? Math.max(5, ...ALL.filter(s => fc.byId[s.id]).map(s => Math.max(...fc.byId[s.id].snow))) : 5;
 function dayLabel(iso, i) {
   if (i === TODAY) return "Today";
   return new Date(iso + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
@@ -84,27 +85,47 @@ function renderPowder() {
 
   if (!fc) {
     el.innerHTML = `<div class="wrap"><h2>Where's the powder?</h2>${status}
-      <ul class="board">${S.map((s, i) => `<li><div class="top" data-go="${s.id}"><span class="rk">${i + 1}</span><span><span class="nm">${esc(s.name)}</span><br><span class="rg">${esc(s.region)}</span></span><span></span></div>
-      <a class="link" href="https://www.google.com/search?q=${encodeURIComponent(s.name + " snow report")}" target="_blank" rel="noopener">${ic("i-link")}Snow report</a></li>`).join("")}</ul></div>`;
-    return;
+      <ul class="board">${ALL.map((s, i) => `<li><div class="top"${isWatch(s) ? "" : ` data-go="${s.id}"`}><span class="rk">${i + 1}</span><span><span class="nm">${esc(s.name)}</span><br><span class="rg">${esc(s.region)}</span></span><span></span></div>
+      <a class="link" href="https://www.google.com/search?q=${encodeURIComponent(s.name + " snow report")}" target="_blank" rel="noopener">${ic("i-link")}Snow report</a></li>`).join("")}</ul><div id="intel"></div></div>`;
+    renderIntel(); return;
   }
-  const ranked = S.map(s => ({ s, x: stats(s.id) })).sort((a, b) => b.x.next3 - a.x.next3 || b.x.week - a.x.week);
-  const top = ranked[0], max = maxBar();
+  const ranked = ALL.map(s => ({ s, x: stats(s.id) })).filter(r => r.x).sort((a, b) => b.x.next3 - a.x.next3 || b.x.week - a.x.week);
+  const top = ranked.find(r => !isWatch(r.s)), max = maxBar();
+  const beat = ranked[0] !== top ? ranked[0] : null;
   el.innerHTML = `<div class="wrap">
     <div class="best"><span class="lab">Best bet · next 3 days</span>
       <div class="row"><span class="name">${esc(top.s.name)}</span><span class="amt">${snowTxt(top.x.next3)}<small>${U()}</small></span></div>
-      <p>Sleep at ${esc(top.s.sleep)} (${TG[top.s.tag].toLowerCase()}). ${snowTxt(top.x.week)} ${U()} over the week.</p>
+      <p>Sleep at ${esc(top.s.sleep)} (${TG[top.s.tag].toLowerCase()}). ${snowTxt(top.x.week)} ${U()} over the week.${beat ? ` Off-route, ${esc(beat.s.name)} is getting more: ${snowTxt(beat.x.next3)} ${U()}.` : ""}</p>
       <button class="btn" data-go="${top.s.id}">${ic("i-r")}Open stop ${S.indexOf(top.s) + 1}</button></div>
     ${status}
+    <div id="intel"></div>
     <ol class="board">${ranked.map(({ s, x }, i) => { const [fk, ft] = flag(x.next3); return `<li>
-      <div class="top" data-go="${s.id}" role="button" tabindex="0" aria-label="Open ${esc(s.name)}"><span class="rk">${i + 1}</span>
-        <span><span class="nm">${esc(s.name)}</span><br><span class="rg">${esc(s.region)} · stop ${S.indexOf(s) + 1}</span></span>
+      <div class="top"${isWatch(s) ? "" : ` data-go="${s.id}" role="button" tabindex="0" aria-label="Open ${esc(s.name)}"`}><span class="rk">${i + 1}</span>
+        <span><span class="nm">${esc(s.name)}</span><br><span class="rg">${esc(s.region)} · ${isWatch(s) ? "forecast only" : "stop " + (S.indexOf(s) + 1)}</span></span>
         <span class="tot">${snowTxt(x.next3)}<small>${U()}</small><span>next 3 days</span></span></div>
       ${bars(s.id, max)}
       <div class="meta"><span class="flag ${fk}">${ft}</span><span>Last 2 days <b>${snowTxt(x.past)} ${U()}</b></span><span>Week <b>${snowTxt(x.week)} ${U()}</b></span><span><b>${tempTxt(x.lo)} to ${tempTxt(x.hi)}</b></span><span>Wind <b>${windTxt(x.wind)}</b></span></div>
     </li>`; }).join("")}</ol>
-    <p class="scale">Bars share one scale, so a taller bar means more snow anywhere on the list. Pale bars are the last 2 days. Model snowfall at ${unit === "in" ? "about 5,700–8,900 ft" : "about 1,750–2,700 m"}, not the resort's own report.</p>
+    <p class="scale">Bars share one scale, so a taller bar means more snow anywhere on the list. Pale bars are the last 2 days. Model snowfall at mid-mountain (${unit === "in" ? "about 5,700–8,900 ft" : "about 1,750–2,700 m"}), not the resort's own report.</p>
   </div>`;
+  renderIntel();
+}
+
+/* ---------- daily powder report (intel.json, written each morning by a scheduled search) ---------- */
+let intel = store.get("pv.intel", null);
+async function loadIntel() {
+  try { const r = await fetch("intel.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { intel = await r.json(); store.set("pv.intel", intel); } } catch (e) { }
+  renderIntel();
+}
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+function renderIntel() {
+  const el = document.getElementById("intel"); if (!el) return;
+  if (!intel || !intel.picks || !intel.picks.length) { el.innerHTML = ""; return; }
+  const when = new Date(intel.updated);
+  el.innerHTML = `<section class="intel"><div class="ih"><h3>Daily powder report</h3><span>${esc(isNaN(when) ? "" : when.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }))}</span></div>
+    ${intel.headline ? `<p class="hl">${esc(intel.headline)}</p>` : ""}
+    <ol>${intel.picks.map(p => `<li><b>${esc(p.place)}</b>${p.region ? ` <span class="rg">${esc(p.region)}</span>` : ""}<p>${esc(p.why)}</p>${safeUrl(p.url) ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${ic("i-link")}${esc(p.source || "Source")}</a>` : ""}</li>`).join("")}</ol>
+    ${intel.note ? `<p class="small">${esc(intel.note)}</p>` : ""}</section>`;
 }
 
 /* ---------- route view ---------- */
@@ -289,7 +310,8 @@ function boot() {
   const h = location.hash.slice(1); if (h) route(h, false);
   renderStopSnow();
   // Refresh if the saved forecast is older than 30 minutes.
-  if (!fc || Date.now() - fc.fetchedAt > 30 * 60000) loadForecast();
+  if (!fc || Date.now() - fc.fetchedAt > 30 * 60000 || ALL.some(s => !fc.byId[s.id])) loadForecast();
+  loadIntel();
   setInterval(() => { if (tab === "powder" && fcState !== "loading") renderPowder(); }, 60000);
 
   if (!window.PV_PREVIEW && "serviceWorker" in navigator && location.protocol.startsWith("http")) {

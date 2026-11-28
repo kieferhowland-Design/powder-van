@@ -1,0 +1,11 @@
+{
+  "updated": "2026-11-28T18:00:00Z",
+  "headline": "The Northern Rockies lead this week. Jackson Hole is on the board, while western Canada stays cold and mostly dry.",
+  "picks": [
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "OnTheSnow's latest Snow Before You Go puts it in the deepest zone this week: about 7–13 in through Sunday, 11–18 in for the week.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Brundage", "region": "Idaho", "why": "Same Northern Rockies storm, forecast 8–18 in.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Utah and Colorado", "region": "Steamboat watch", "why": "A windy Saturday storm crosses both states. Expect wind-affected snow up high.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Sierra and Cascades", "region": "Early next week", "why": "Cascades reload Monday. Powderchasers sees two more systems reaching California early to mid next week, but says it's too far out to call.", "source": "Powderchasers", "url": "https://powderchasers.com/blogs/powderchasers-forecasts/7-day-powder-forecast-storms-return-to-the-west"}
+  ],
+  "note": "Western Canada (your BC and Banff stops) looks cold and generally dry this week, per Snow-Forecast's weekly roundup. Reddit threads weren't reachable in this first search."
+}

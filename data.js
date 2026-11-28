@@ -76,3 +76,8 @@ window.STOPS = [
 ];
 
 window.CHECKLIST = ["Book Fireside Resort, Jackson (start and finish)","Find a Hipcamp host near Big Sky or plan Bozeman","Book Sun Peaks P5 nights online","Call SilverStar about winter overnights and Upper BX","Book Boulder Mountain Resort, Revelstoke","Reserve Lake Louise and/or Tunnel Mountain II","Buy a Parks Canada Discovery Pass","Book Fairmont Hot Springs RV Resort","Ask RED about the fee and after-hours washrooms","Confirm your PF Black Card works in Canada","Consider a Harvest Hosts / Boondockers Welcome membership"];
+
+/* Forecast-only spots: ranked on the Powder tab, not part of the route. Add more the same way. */
+window.WATCH = [
+  {id:"steamboat",name:"Steamboat",region:"Colorado",lat:40.457,lon:-106.804,elev:2700}
+];

@@ -1,5 +1,5 @@
 // Offline support: the app shell is cached on install; forecasts are network-first with a cached fallback.
-const VERSION = "pv-v1";
+const VERSION = "pv-v2";
 const SHELL = ["./", "index.html", "styles.css", "data.js", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -8,9 +8,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
-  if (url.hostname === "api.open-meteo.com") {
+  if (url.hostname === "api.open-meteo.com" || url.pathname.endsWith("/intel.json")) {
     e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(e.request, c)); return r; })
-      .catch(() => caches.match(e.request)));
+      .catch(() => caches.match(e.request, { ignoreSearch: true })));
     return;
   }
   // Shell and fonts: cache first, then fill the cache from the network.

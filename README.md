@@ -37,3 +37,20 @@ A PWA needs an `https://` address. The easiest free option is GitHub Pages: push
 ## Adding a stop
 
 Add an entry to `STOPS` in `data.js` with `lat`, `lon` and a mid-mountain `elev` in meters. The forecast and ranking pick it up automatically.
+
+## Forecast-only spots
+
+`WATCH` in `data.js` lists places that get ranked on the Powder tab without being trip stops (Steamboat for now). Add one with `id`, `name`, `region`, `lat`, `lon` and `elev`.
+
+## Daily powder report (`intel.json`)
+
+A scheduled Claude task searches Reddit, OpenSnow, Powderchasers, OnTheSnow and similar sites each morning. It rewrites `intel.json` and pushes it, and the app shows it as the **Daily powder report** card. Format:
+
+```json
+{
+  "updated": "ISO time",
+  "headline": "One sentence",
+  "picks": [{ "place": "", "region": "", "why": "", "source": "", "url": "https://..." }],
+  "note": "Optional line about your route stops"
+}
+```
