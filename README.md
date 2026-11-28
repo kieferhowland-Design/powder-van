@@ -1,56 +1,88 @@
 # Powder Van
 
-An installable phone app (PWA) for the 9-resort winter van route: Jackson Hole → Big Sky → BC → Banff → Panorama.
+A phone app for ski road trips in a camper van. It ranks every stop by incoming snow and keeps the legal places to sleep, water, showers and dumps for each resort in one place. Install it to your home screen and it works offline.
 
-- **Powder**: live 7-day snowfall forecasts (Open-Meteo, free, no API key) at mid-mountain for every stop, ranked by snow in the next 3 days. The top pick is your "best bet", alongside where to sleep. Bars share one scale, so you can compare resorts at a glance.
-- **Route**: one swipeable card per stop with the cheapest legal place to sleep, power, water, showers, dump and gym, free and cheap spots, and that stop's forecast.
-- **Prep**: border, park pass and tire rules, free water tips, and a booking checklist that saves on your phone.
-- **Offline**: after the first load, the app and the last forecast are cached, so it still opens with no signal in the backcountry.
-- **Units**: tap IN · °F / CM · °C in the header.
+**Live app:** https://kieferhowland-design.github.io/powder-van/
 
-## Files
+## What it does
 
-| File | What it is |
+| Tab | |
 |---|---|
-| `index.html` | App page with the manifest and icons |
-| `data.js` | Route data: stops, coordinates, sleep spots, checklist. Edit this to change the trip |
-| `app.js` | All app logic: forecast fetch, ranking, tabs, swipe cards |
-| `styles.css` | Look and feel (light and dark) |
-| `sw.js` | Service worker for offline use. Bump `VERSION` when you change files |
-| `manifest.webmanifest`, `icons/` | Home-screen install |
-| `build-preview.sh` | Builds `dist/preview.html`, a single-file copy for a claude.ai artifact (no live forecast there) |
+| **Powder** | 7-day snowfall forecasts at mid-mountain for every place in the trip, ranked by the next 3 days. Shows a "best bet" with where to sleep and the daily powder report. |
+| **Route** | One swipeable card per stop: the sleep spot and its legal status, amenities, other free and cheap spots, warnings, and that stop's forecast. |
+| **Plan** | Add, reorder and remove stops. Search about 120 North American ski areas or any town. Watch places as forecast-only. Edit a stop by hand, or **Research with Claude** to fill it in from the web. Share the trip. |
+| **Prep** | An editable booking checklist, plus border, park and water tips that show up when your route needs them. |
 
-## Run it locally
+- **Several trips**, switched from the trip name in the header.
+- **Share links:** the whole trip is compressed into the link itself, so nothing is uploaded and no account is needed. The person who opens it gets their own copy, without your checklist ticks.
+- **Offline:** the app, your trips and the last forecast are stored on the phone.
+- **Units:** inches and °F, or cm and °C.
 
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+## Project layout
+
+```
+src/
+  App.tsx              tabs, routing (#powder, #route, #stop-<id>, #plan, #prep, #import=...), sheets
+  components/          one file per screen or sheet
+  lib/
+    forecast.ts        Open-Meteo fetch, parsing, ranking, unit formatting
+    store.ts           trips, persisted to localStorage, plus v1 migration
+    share.ts           share-link encode/decode (deflate + base64url)
+    validate.ts        cleans anything from a link, file or the research service
+    research.ts        client for the research worker
+    geocode.ts         place search for spots not in the resort list
+  data/
+    seedTrip.ts        the original 9-resort route
+    resorts.ts         ski area catalog (coordinates, mid-mountain elevation)
+  __tests__/           unit tests (Vitest)
+public/
+  intel.json           daily powder report, rewritten each morning by a scheduled Claude task
+  icons/
+research-worker/       Cloudflare Worker that runs "Research with Claude"
+.github/workflows/     test, build and deploy on every push to main
 ```
 
-## Put it on your phone
+Built with Preact, TypeScript and Vite. `vite-plugin-pwa` generates the service worker. Forecasts come from [Open-Meteo](https://open-meteo.com) (free, no key).
 
-A PWA needs an `https://` address. The easiest free option is GitHub Pages: push this folder to a repo, open Settings → Pages, and serve from the `main` branch root. Then open the address on your phone:
+## Develop
 
-- **iPhone (Safari)**: Share → Add to Home Screen
-- **Android (Chrome)**: menu → Install app
+```bash
+npm install
+npm run dev        # http://localhost:5173/powder-van/
+npm test           # unit tests
+npm run build      # type-check and production build into dist/
+```
 
-## Adding a stop
+Pushing to `main` runs the tests, builds, and deploys to GitHub Pages. Settings → Pages → Source must be **GitHub Actions**.
 
-Add an entry to `STOPS` in `data.js` with `lat`, `lon` and a mid-mountain `elev` in meters. The forecast and ranking pick it up automatically.
+## Research with Claude (optional)
 
-## Forecast-only spots
+The Research button calls a small Cloudflare Worker that holds the Claude API key, so the key never ships in the app. The worker uses Claude Opus 5.5 with web search and structured output, and Anthropic's automatic fallback model if a request is declined. It caches each resort's answer for 14 days and limits each phone to 5 lookups a minute. Each lookup costs roughly $0.10–0.40 in API usage.
 
-`WATCH` in `data.js` lists places that get ranked on the Powder tab without being trip stops (Steamboat for now). Add one with `id`, `name`, `region`, `lat`, `lon` and `elev`.
+One-time setup:
 
-## Daily powder report (`intel.json`)
+1. Create an API key at https://console.anthropic.com and **set a monthly spend limit** under Billing.
+2. Create a free Cloudflare account, then:
+   ```bash
+   cd research-worker
+   npm install
+   npx wrangler login
+   npx wrangler secret put ANTHROPIC_API_KEY
+   npx wrangler deploy      # prints https://powder-van-research.<you>.workers.dev
+   ```
+3. In the GitHub repo: Settings → Secrets and variables → Actions → **Variables** → add `RESEARCH_URL` with the worker address. Re-run the "Test and deploy" workflow. The Research button then appears in the app.
 
-A scheduled Claude task searches Reddit, OpenSnow, Powderchasers, OnTheSnow and similar sites each morning. It rewrites `intel.json` and pushes it, and the app shows it as the **Daily powder report** card. Format:
+To have GitHub deploy the worker as well, add a `CLOUDFLARE_API_TOKEN` secret and a `CLOUDFLARE_ACCOUNT_ID` variable. If you host the app somewhere else, add that origin to `ALLOWED_ORIGINS` in `research-worker/wrangler.toml`.
+
+## Daily powder report
+
+A scheduled Claude Code task searches Reddit, OpenSnow, Powderchasers, OnTheSnow and others each morning. It overwrites `public/intel.json` and pushes it, which redeploys the app. Format:
 
 ```json
 {
   "updated": "ISO time",
   "headline": "One sentence",
   "picks": [{ "place": "", "region": "", "why": "", "source": "", "url": "https://..." }],
-  "note": "Optional line about your route stops"
+  "note": "Optional line about the route"
 }
 ```
