@@ -197,7 +197,7 @@ function renderPrep() {
   <h3>About neighborhoods</h3>
   <p style="margin:0">Most stops on this route ban sleeping on residential streets: Jackson, Canmore, Revelstoke, and every road in Sun Peaks in winter. Plows tow anything left on the street. Rest areas, casinos, rec sites and the resort lots that allow it are the safer free bets.</p>
   <div class="install" id="install">To use it offline, add it to your home screen. On iPhone, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Install app.</div>
-  <p class="small">Prices and policies as posted on each site, Nov 2026. Resorts change winter rules, so confirm a week before each stop. Checkmarks save on this phone only.</p>
+  <p class="small">Prices and policies as posted on each site, Nov 2026. Resorts change winter rules, so confirm a week before each stop. Checkmarks save on this phone only. App version 3 · Nov 28.</p>
   </div>`;
   document.querySelectorAll("[data-ck]").forEach(c => c.addEventListener("change", () => {
     const s = store.get(KEY.checks, {}); s[c.dataset.ck] = c.checked; store.set(KEY.checks, s);
