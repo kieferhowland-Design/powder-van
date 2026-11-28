@@ -315,7 +315,10 @@ function boot() {
   setInterval(() => { if (tab === "powder" && fcState !== "loading") renderPowder(); }, 60000);
 
   if (!window.PV_PREVIEW && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js").catch(() => { });
+    // When a new version takes over, reload once so the screen shows it.
+    const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { });
   }
 }
 boot();
