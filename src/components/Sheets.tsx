@@ -72,7 +72,7 @@ export function ShareSheet({ trip, onClose, toast }: { trip: Trip; onClose: () =
     catch { (document.getElementById("share-url") as HTMLInputElement | null)?.select(); toast("Select the link and copy it"); }
   };
   const native = async () => {
-    try { await navigator.share({ title: trip.name, text: `${trip.name}: my ski trip in Powder Van`, url }); }
+    try { await navigator.share({ title: trip.name, text: `${trip.name}: my ski trip on Untracked`, url }); }
     catch (e) { if ((e as Error).name !== "AbortError") copy(); }
   };
   return (
@@ -122,10 +122,10 @@ export function InstallSheet({ onClose }: { onClose: () => void }) {
   const link = location.origin + import.meta.env.BASE_URL;
   return (
     <Sheet title="Add to home screen" onClose={onClose}>
-      {kind === "installed" ? <div class="notice ok"><Icon name="yes" />Powder Van is already installed. You're using the home-screen app.</div> : null}
+      {kind === "installed" ? <div class="notice ok"><Icon name="yes" />Untracked is already installed. You're using the home-screen app.</div> : null}
       {kind === "prompt" ? (
         <>
-          <p style={{ marginTop: 0 }}>Install Powder Van so it opens full screen, works offline and gets its own icon.</p>
+          <p style={{ marginTop: 0 }}>Install Untracked so it opens full screen, works offline and gets its own icon.</p>
           <div class="btnrow"><button class="primary" onClick={async () => { if (await promptInstall()) onClose(); }}><Icon name="home" />Install app</button></div>
         </>
       ) : null}
@@ -133,7 +133,7 @@ export function InstallSheet({ onClose }: { onClose: () => void }) {
         <ol class="steps">
           <li>Tap the <b>Share</b> button <Icon name="share" />: at the bottom of Safari, or in the address bar. On newer iPhones it may be under the <b>⋯</b> menu.</li>
           <li>Scroll down the list and tap <b>Add to Home Screen</b>. If it's missing, tap <b>Edit Actions</b> at the bottom and add it.</li>
-          <li>Tap <b>Add</b>. Open Powder Van from its new icon.</li>
+          <li>Tap <b>Add</b>. Open Untracked from its new icon.</li>
         </ol>
       ) : null}
       {kind === "ios-other" ? (

@@ -82,7 +82,7 @@ export function App() {
       <div class="app">
         <header>
           <button class="hdr-trip" onClick={() => setModal({ kind: "trips" })} aria-label={`Trip: ${trip.name}. Switch trips`}>
-            <h1>Powder<span>Van</span></h1>
+            <h1>Un<span>tracked</span></h1>
             <small>{trip.name}<Icon name="caret" /></small>
           </button>
           <div class="hdr-actions">

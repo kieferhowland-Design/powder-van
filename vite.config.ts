@@ -15,9 +15,9 @@ export default defineConfig({
       filename: "sw.js", // same name as v1, so installed phones pick up the new worker
       includeAssets: ["icons/icon.svg", "icons/apple-touch-icon.png"],
       manifest: {
-        name: "Powder Van",
-        short_name: "Powder Van",
-        description: "Snow forecasts and van-friendly sleep spots for your ski road trip.",
+        name: "Untracked",
+        short_name: "Untracked",
+        description: "Find the deepest snow. Know where to sleep.",
         start_url: "./#powder",
         scope: "./",
         display: "standalone",
