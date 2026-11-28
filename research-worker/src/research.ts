@@ -8,12 +8,12 @@ export const DETAILS_SCHEMA = {
   additionalProperties: false,
   required: ["status", "statusText", "sleep", "amenities", "options", "notes", "sources"],
   properties: {
-    status: { type: "string", enum: ["yes", "no", "call", "unknown"], description: "Can a self-contained camper van sleep overnight on resort property? call = unclear, phone first." },
+    status: { type: "string", enum: ["yes", "no", "call", "unknown"], description: "Can a self-contained vehicle (van, RV, truck camper or car) sleep overnight on resort property? call = unclear, phone first." },
     statusText: { type: "string", description: "Under 15 words, e.g. 'Lower lot, permit from attendant after 3 pm'." },
     sleep: {
       type: "object", additionalProperties: false, required: ["tag", "name", "details", "mapQuery", "phone"],
       properties: {
-        tag: { type: "string", enum: ["ok", "rep", "no", "pay", "mem"], description: "ok = officially allowed and free/cheap, rep = reported by vanlifers but not official, pay = paid campground/lot, mem = needs a membership (Harvest Hosts etc), no = not allowed." },
+        tag: { type: "string", enum: ["ok", "rep", "no", "pay", "mem"], description: "ok = officially allowed and free/cheap, rep = reported by travelers (iOverlander, forums) but not official, pay = paid campground/lot, mem = needs a membership (Harvest Hosts etc), no = not allowed." },
         name: { type: "string" },
         details: { type: "string", description: "Price, how to register, drive time to the lifts. Under 40 words." },
         mapQuery: { type: "string", description: "Text that finds it on Google Maps: name plus town." },
@@ -40,7 +40,7 @@ export const DETAILS_SCHEMA = {
   },
 } as const;
 
-const SYSTEM = `You research winter overnight options for people skiing out of a self-contained camper van (a 144" Sprinter-size van, no hookups needed).
+const SYSTEM = `You research winter overnight options for people skiing out of a self-contained vehicle: a van, RV, truck camper or car. Assume no hookups are needed, and note length limits whenever a spot has them (many lots and pullouts can't fit big RVs or trailers).
 For the ski area you're given, search the web and find: whether the resort allows overnight parking, the cheapest LEGAL place to sleep nearby, and where to get power, water, showers and a dump station in winter.
 Rules:
 - Prefer official sources (resort parking pages, town bylaws, park services) and say when something comes only from iOverlander, Campendium or forum reports (tag "rep").

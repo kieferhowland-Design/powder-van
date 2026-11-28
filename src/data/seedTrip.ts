@@ -2,8 +2,8 @@ import type { Trip } from "../lib/types";
 
 /** The original 9-resort route. Prices and policies as posted on each site, Nov 2026. */
 export const SEED_TRIP: Trip = {
-  "id": "winter-van-route",
-  "name": "Winter Van Route",
+  "id": "winter-route",
+  "name": "Winter Route",
   "stops": [
     {
       "id": "jackson",
@@ -33,7 +33,7 @@ export const SEED_TRIP: Trip = {
           {
             "tag": "ok",
             "name": "Colter Bay winter lot",
-            "details": "$5 a night. In winter it's the only legal place to sleep in your van inside Grand Teton.",
+            "details": "$5 a night. In winter it's the only legal place to sleep in a vehicle inside Grand Teton.",
             "mapQuery": "Colter Bay Visitor Center Grand Teton"
           },
           {
@@ -57,7 +57,7 @@ export const SEED_TRIP: Trip = {
         "notes": [
           "Sleeping in a vehicle in Grand Teton is only allowed in campsites, which in winter means the Colter Bay lot.",
           "Teton Pass closes in storms. Leave margin on travel days.",
-          "Grand Targhee sells Lot 2 van camping for $39–50 if you ride there."
+          "Grand Targhee sells Lot 2 overnight parking for $39–50 if you ride there."
         ],
         "source": "curated"
       }
@@ -108,7 +108,7 @@ export const SEED_TRIP: Trip = {
           {
             "tag": "pay",
             "name": "Hipcamp host",
-            "details": "For example Beehive Basin Basecamp, about 4 mi from the resort, room for 1 van.",
+            "details": "For example Beehive Basin Basecamp, about 4 mi from the resort, room for 1 vehicle.",
             "mapQuery": "Beehive Basin Trailhead Big Sky MT"
           },
           {
@@ -272,7 +272,7 @@ export const SEED_TRIP: Trip = {
           {
             "tag": "mem",
             "name": "Boondockers Welcome host, Silver Star Rd",
-            "details": "10 min out of Vernon toward the hill, rigs under 25 ft. Your 144 fits.",
+            "details": "10 min out of Vernon toward the hill, rigs under 25 ft.",
             "mapQuery": "Silver Star Road Vernon BC"
           },
           {

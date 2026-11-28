@@ -55,3 +55,16 @@ describe("store", () => {
     expect(getState().trips).toHaveLength(1);
   });
 });
+
+describe("sample route rename", () => {
+  it("renames the old 'Winter Van Route' sample, keeping a (shared) suffix", () => {
+    localStorage.clear();
+    localStorage.setItem("pv2.trips", JSON.stringify([
+      { id: "a", name: "Winter Van Route", stops: [], watch: [], checklist: [], updatedAt: "" },
+      { id: "b", name: "Winter Van Route (shared)", stops: [], watch: [], checklist: [], updatedAt: "" },
+      { id: "c", name: "My Van Trip", stops: [], watch: [], checklist: [], updatedAt: "" },
+    ]));
+    __resetStore();
+    expect(getState().trips.map(t => t.name)).toEqual(["Winter Route", "Winter Route (shared)", "My Van Trip"]);
+  });
+});

@@ -23,8 +23,12 @@ function migrateV1(trip: Trip): Trip {
   return trip;
 }
 
+/** The sample route used to be called "Winter Van Route"; the app now works for any vehicle. */
+const renameSample = (t: Trip): Trip => (t.name.startsWith("Winter Van Route") ? { ...t, name: t.name.replace("Winter Van Route", "Winter Route") } : t);
+
 function load(): State {
   let trips = storage.get<Trip[] | null>(K.trips, null);
+  if (Array.isArray(trips)) trips = trips.map(renameSample);
   if (!Array.isArray(trips) || !trips.length) trips = [migrateV1(clone(SEED_TRIP))];
   const activeId = storage.get<string>(K.active, trips[0].id);
   const legacyUnit = storage.get<string | null>("pv.unit", null);

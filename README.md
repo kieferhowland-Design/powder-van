@@ -2,7 +2,7 @@
 
 **Find the deepest snow. Know where to sleep.**
 
-A phone app for chasing powder on a road trip, whether you sleep in a van, a car or a motel. It ranks every stop by incoming snow and keeps the legal places to sleep, water, showers and dumps for each resort in one place. Install it to your home screen and it works offline.
+A phone app for chasing powder on a road trip, whether you sleep in a van, an RV, a truck camper or a car. It ranks every stop by incoming snow and keeps the legal places to sleep, water, showers and dumps for each resort in one place. Install it to your home screen and it works offline.
 
 **Live app:** https://kieferhowland-design.github.io/powder-van/
 
