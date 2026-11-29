@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "preact/hooks";
+import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
 import { AddPlaceSheet } from "./components/AddPlaceSheet";
 import { EditStopSheet } from "./components/EditStopSheet";
 import { Icon, SPRITE } from "./components/Icon";
@@ -7,9 +7,11 @@ import { PowderView } from "./components/PowderView";
 import { PrepView } from "./components/PrepView";
 import { RouteView } from "./components/RouteView";
 import { ConfirmSheet, ImportSheet, InstallSheet, ShareSheet, TripsSheet, useInstallKind, type ConfirmReq } from "./components/Sheets";
+import { RESORTS } from "./data/resorts";
+import { SCAN_RANGE, TRIP_RANGE, placeKey } from "./lib/forecast";
 import { decodeTrip, isImportHash } from "./lib/share";
 import { actions, activeTrip, useAppState } from "./lib/store";
-import type { Trip } from "./lib/types";
+import type { Place, Trip } from "./lib/types";
 import { useForecast } from "./lib/useForecast";
 
 type Tab = "powder" | "route" | "plan" | "prep";
@@ -30,7 +32,14 @@ function parseHash(h: string): { tab: Tab; stopId?: string } {
 export function App() {
   const state = useAppState();
   const trip = activeTrip(state);
-  const { fc, status, reload } = useForecast([...trip.stops, ...trip.watch]);
+  const tripPlaces = [...trip.stops, ...trip.watch];
+  const { fc, status, reload } = useForecast(tripPlaces, TRIP_RANGE, "pv2.fc2", 30 * 60 * 1000);
+  // Every catalog ski area, plus trip places that aren't in the catalog, for the North America best bet.
+  const naPlaces = useMemo<Place[]>(() => {
+    const keys = new Set(RESORTS.map(placeKey));
+    return [...RESORTS, ...tripPlaces.filter(p => !keys.has(placeKey(p)))];
+  }, [tripPlaces.map(placeKey).join("|")]);
+  const na = useForecast(naPlaces, SCAN_RANGE, "pv2.na", 60 * 60 * 1000);
   const install = useInstallKind();
 
   const initial = parseHash(location.hash);
@@ -95,7 +104,7 @@ export function App() {
 
         <div class="views">
           <section class="view" role="tabpanel" id="v-powder" aria-labelledby="t-powder" hidden={tab !== "powder"}>
-            <div class="scroll"><PowderView trip={trip} units={state.units} fc={fc} status={status} reload={reload} openStop={openStop} goPlan={() => setTab("plan")} /></div>
+            <div class="scroll"><PowderView trip={trip} units={state.units} fc={fc} status={status} reload={() => { reload(); na.reload(); }} naPlaces={naPlaces} naFc={na.fc} naStatus={na.status} openStop={openStop} goPlan={() => setTab("plan")} toast={toast} /></div>
           </section>
           <section class="view" role="tabpanel" id="v-route" aria-labelledby="t-route" hidden={tab !== "route"}>
             {tab === "route" ? <RouteView trip={trip} units={state.units} fc={fc} index={stopIndex} setIndex={setStopIndex} editStop={editStop} goPlan={() => setTab("plan")} /> : null}

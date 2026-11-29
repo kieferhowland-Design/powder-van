@@ -66,16 +66,17 @@ export interface Trip {
 
 export type Units = "imperial" | "metric";
 
-export interface DailySeries {
-  snow: number[]; // cm per day
-  tmax: number[]; // °C
-  tmin: number[]; // °C
-  wind: number[]; // km/h
+/** One place's hourly forecast. Index 0 is `start` (epoch ms); one entry per hour. */
+export interface HourlySeries {
+  start: number;
+  /** Place's UTC offset in seconds, for local calendar days. */
+  offset: number;
+  snow: number[]; // cm of new snow per hour, temperature-adjusted
+  temp: number[]; // °C
+  wind?: number[]; // km/h
 }
 
 export interface Forecast {
   fetchedAt: number;
-  /** ISO dates; index PAST_DAYS is today. */
-  days: string[];
-  byKey: Record<string, DailySeries>;
+  byKey: Record<string, HourlySeries>;
 }

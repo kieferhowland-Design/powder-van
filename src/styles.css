@@ -248,3 +248,7 @@ button{font:inherit;color:inherit}
 .copybox input{flex:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sheet:focus{outline:none}
+.best p b{font-weight:700}
+.best-acts{display:flex;flex-wrap:wrap;gap:8px}
+.best-acts .btn{margin-top:4px}
+.board .link{margin-top:-4px}

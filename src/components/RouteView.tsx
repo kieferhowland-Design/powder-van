@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
-import { FLAG_LABEL, PAST_DAYS, flagFor, placeKey, snow, snowUnit, stats, temp } from "../lib/forecast";
+import { FLAG_LABEL, dailyBars, flagFor, placeKey, snow, snowUnit, stats, temp } from "../lib/forecast";
 import type { Forecast, ResortStatus, SpotTag, Stop, Trip, Units } from "../lib/types";
 import { Band } from "./Band";
 import { Bars } from "./Bars";
@@ -130,13 +130,14 @@ function StopSlide({ stop, i, units, fc, edit }: { stop: Stop; i: number; units:
           </div>
         )}
 
-        {x && series && fc ? (() => {
-          const f = flagFor(x.next3);
+        {x && series ? (() => {
+          const f = flagFor(x.next72);
+          const bars = dailyBars(series);
           return (
             <div class="snowcard">
-              <div class="hd"><b>{snow(x.next3, units)} {U} next 3 days</b><span class={`flag ${f}`}>{FLAG_LABEL[f]}</span></div>
-              <Bars series={series} days={fc.days} max={Math.max(5, ...series.snow)} units={units} />
-              <div class="meta"><span>Last {PAST_DAYS} days <b>{snow(x.past, units)} {U}</b></span><span>Week <b>{snow(x.week, units)} {U}</b></span><span><b>{temp(x.lo, units)} to {temp(x.hi, units)}</b></span></div>
+              <div class="hd"><b>{snow(x.next72, units)} {U} next 72 hrs</b><span class={`flag ${f}`}>{FLAG_LABEL[f]}</span></div>
+              <Bars bars={bars} max={Math.max(5, ...bars.map(b => b.snow))} units={units} />
+              <div class="meta"><span>Last 24 hrs <b>{snow(x.last24, units)} {U}</b></span><span>Week <b>{snow(x.week, units)} {U}</b></span><span><b>{temp(x.lo, units)} to {temp(x.hi, units)}</b></span></div>
             </div>
           );
         })() : null}

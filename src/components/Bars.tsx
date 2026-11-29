@@ -1,22 +1,22 @@
-import { PAST_DAYS, labelThreshold, snow } from "../lib/forecast";
-import type { DailySeries, Units } from "../lib/types";
+import { labelThreshold, snow, type DayBar } from "../lib/forecast";
+import type { Units } from "../lib/types";
 
-function dayLabel(iso: string, i: number) {
-  if (i === PAST_DAYS) return "Today";
-  const d = new Date(`${iso}T12:00:00`);
+function dayLabel(b: DayBar) {
+  if (b.today) return "Today";
+  const d = new Date(`${b.date}T12:00:00`);
   return isNaN(+d) ? "" : d.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
 }
 
-/** Daily snowfall, last 2 days then 7 ahead. `max` is shared across a list so heights compare. */
-export function Bars({ series, days, max, units }: { series: DailySeries; days: string[]; max: number; units: Units }) {
-  const label = series.snow.map((cm, i) => `${dayLabel(days[i], i)} ${snow(cm, units)}`).join(", ");
+/** Snowfall per day. `max` is shared across a list so bar heights compare between places. */
+export function Bars({ bars, max, units }: { bars: DayBar[]; max: number; units: Units }) {
+  const label = bars.map(b => `${dayLabel(b)} ${snow(b.snow, units)}`).join(", ");
   return (
-    <div class="bars" style={{ "--n": series.snow.length }} role="img" aria-label={`Daily snowfall: ${label}`}>
-      {series.snow.map((cm, i) => (
-        <div class={`bar${i < PAST_DAYS ? " past" : i === PAST_DAYS ? " today" : ""}`} key={i}>
-          <span class="v">{cm >= labelThreshold(units) ? snow(cm, units) : ""}</span>
-          <span class="c"><i style={{ height: `${Math.max(2, Math.round((cm / max) * 100))}%` }} /></span>
-          <span class="d">{dayLabel(days[i], i)}</span>
+    <div class="bars" style={{ "--n": bars.length }} role="img" aria-label={`Daily snowfall: ${label}`}>
+      {bars.map(b => (
+        <div class={`bar${b.past ? " past" : b.today ? " today" : ""}`} key={b.date}>
+          <span class="v">{b.snow >= labelThreshold(units) ? snow(b.snow, units) : ""}</span>
+          <span class="c"><i style={{ height: `${Math.max(2, Math.round((b.snow / max) * 100))}%` }} /></span>
+          <span class="d">{dayLabel(b)}</span>
         </div>
       ))}
     </div>
