@@ -1,11 +1,12 @@
 {
-  "updated": "2026-11-28T18:00:00Z",
-  "headline": "The Northern Rockies lead this week. Jackson Hole is on the board, while western Canada stays cold and mostly dry.",
+  "updated": "2026-11-29T18:20:00Z",
+  "headline": "Jackson Hole is the pick today after Saturday's storm, Colorado is digging out, and two Pacific storms line up for the Sierra and Cascades Sunday through Wednesday.",
   "picks": [
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "OnTheSnow's latest Snow Before You Go puts it in the deepest zone this week: about 7–13 in through Sunday, 11–18 in for the week.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Brundage", "region": "Idaho", "why": "Same Northern Rockies storm, forecast 8–18 in.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Utah and Colorado", "region": "Steamboat watch", "why": "A windy Saturday storm crosses both states. Expect wind-affected snow up high.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Sierra and Cascades", "region": "Early next week", "why": "Cascades reload Monday. Powderchasers sees two more systems reaching California early to mid next week, but says it's too far out to call.", "source": "Powderchasers", "url": "https://powderchasers.com/blogs/powderchasers-forecasts/7-day-powder-forecast-storms-return-to-the-west"}
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "OnTheSnow calls it a powder day today, with 7–14 in forecast for the week.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Arapahoe Basin and Loveland", "region": "Colorado", "why": "OpenSnow totals had A-Basin near 1 ft and Loveland about 11 in by the end of the weekend.", "source": "Summit Daily", "url": "https://summitdaily.com/news/colorado-storm-thanksgiving-weekend-snowfall-mountain-ski-areas"},
+    {"place": "Steamboat", "region": "Colorado · forecast only", "why": "The mid-mountain stake measured 5 in in the 24 hours to 5 am Sunday. A winter storm warning covers Rabbit Ears Pass.", "source": "OpenSnow", "url": "https://opensnow.com/dailysnow/steamboat/post/45232"},
+    {"place": "Brundage", "region": "Idaho", "why": "OnTheSnow has Brundage reloading Monday.", "source": "OnTheSnow", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Sierra and Cascades", "region": "California, Oregon, Washington", "why": "Two Pacific storms arrive Sunday through Wednesday. Snow levels may reach 9,000 ft at first, so higher resorts do best.", "source": "Unofficial Networks", "url": "https://unofficialnetworks.com/2026/11/29/pacific-storms-western-ski-resorts-december-snow-forecast/"}
   ],
-  "note": "Western Canada (your BC and Banff stops) looks cold and generally dry this week, per Snow-Forecast's weekly roundup. Reddit threads weren't reachable in this first search."
+  "note": "No new reports for the BC and Banff stops. The latest outlook (Nov 26) had western Canada cold and mostly dry."
 }
