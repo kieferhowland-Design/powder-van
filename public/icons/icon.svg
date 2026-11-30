@@ -1,19 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 362">
   <defs>
     <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bdc"/><stop offset="1" stop-color="#8cc3f2"/></linearGradient>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbdf2"/><stop offset="1" stop-color="#cfe3f7"/></linearGradient>
-    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dce9f7"/><stop offset=".6" stop-color="#ffffff"/></linearGradient>
   </defs>
   <rect width="362" height="362" fill="url(#s)"/>
-  <circle cx="276" cy="86" r="34" fill="#ffd48a"/>
-  <g transform="translate(-30 -20) scale(1.18)">
-    <path d="M0 250 L46 206 L76 222 L124 168 L160 200 L204 150 L248 196 L286 176 L362 226 L362 330 L0 330Z" fill="url(#h)"/>
-    <path d="M124 168 L136 184 L128 190 L144 194 L160 200 L150 204 L138 198 L126 202 L118 186Z M204 150 L218 168 L208 172 L226 180 L248 196 L232 192 L216 186 L206 188 L196 168Z" fill="#ffffff"/>
-    <path d="M0 290 L70 230 L110 252 L170 196 L218 238 L268 210 L362 266 L362 330 L0 330Z" fill="#2c6fc9"/>
-    <path d="M170 196 L218 238 L204 330 L190 330Z M70 230 L110 252 L98 330 L84 330Z M268 210 L362 266 L362 330 L300 330Z" fill="#1d58a5"/>
-    <path d="M170 196 L184 214 L176 220 L194 226 L218 238 L200 236 L186 230 L174 234 L162 216Z M70 230 L82 246 L74 250 L92 254 L110 252 L94 258 L80 256 L66 248Z" fill="#ffffff"/>
-    <path d="M170 196 L184 214 L176 220 L194 226 L218 238 L200 236 L186 230 L178 222Z" fill="#c6daef"/>
-    <path d="M0 330 L0 302 C 80 280, 160 284, 230 300 S 330 306, 362 294 L362 330Z" fill="url(#f)"/>
-    <path d="M182 300 q 8 8 0 14 q -9 6 2 14" stroke="#b9d3f0" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </g>
+  <circle cx="268" cy="96" r="34" fill="#ffd48a"/>
+  <path d="M150 362 L250 172 L362 292 L362 362Z" fill="#8fbdf2"/>
+  <path d="M250 172 L272 196 Q263 193 257 203 Q249 196 239 204 L233 204Z" fill="#ffffff"/>
+  <path d="M-20 362 L140 138 L300 362Z" fill="#2c6fc9"/>
+  <path d="M140 138 L300 362 L176 362Z" fill="#1d58a5"/>
+  <path d="M140 138 L174 186 Q162 180 154 194 Q145 184 134 196 Q123 188 110 180Z" fill="#ffffff"/>
+  <path d="M140 138 L174 186 Q162 180 154 194 L146 168Z" fill="#c6daef"/>
+  <path d="M0 362 L0 316 C 120 294, 240 300, 362 312 L362 362Z" fill="#ffffff"/>
 </svg>

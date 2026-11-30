@@ -102,8 +102,6 @@ function Range({ id, mirror }: { id: string; mirror: boolean }) {
       <path d={back.caps} class="sky-snow" /><path d={back.capShade} class="sky-snow-shade" />
       <path d={front.body} class="sky-front" />
       <path d={front.shade} class="sky-shade" />
-      <path d="M40 270 l40 -6 M150 240 l36 -8 M200 262 l30 -4 M260 246 l40 4" class="sky-strata" />
-      <path d="M170 196 L163 238 L170 290 M70 230 L65 262 L72 292 M268 210 L262 246 L270 292 M124 230 L130 270" class="sky-crease" />
       <path d={front.caps} class="sky-snow" /><path d={front.capShade} class="sky-snow-shade" />
       <path d={trees(24, 140, 296, 13, 10)} class="sky-trees" />
       <path d="M0 330 L0 302 C 80 280, 160 284, 230 300 S 330 306, 362 294 L362 330Z" fill={`url(#${id}f)`} />
@@ -127,8 +125,6 @@ function Summit({ id }: { id: string }) {
       <path d="M30 360 L170 262 L222 214 L282 112 L312 150 L332 142 L362 168 L362 360Z" class="sky-front" />
       <path d="M282 112 L312 150 L332 142 L362 168 L362 360 L300 360 L290 250 L298 190Z" class="sky-shade" />
       <path d="M282 112 L222 214 L170 262 L206 258 L246 208 L268 168Z" class="sky-lit" />
-      <path d="M190 290 l40 -8 M236 250 l34 -10 M300 214 l30 6 M310 270 l40 4 M250 300 l50 -6" class="sky-strata" />
-      <path d="M276 170 L284 232 L278 300 M248 210 L244 250 L250 300 M328 170 L328 200" class="sky-crease" />
       <path d={main.lit} class="sky-snow" /><path d={main.shade} class="sky-snow-shade" />
       <path d={shoulder.lit} class="sky-snow" /><path d={shoulder.shade} class="sky-snow-shade" />
       <path d={trees(60, 200, 336, 15, 12)} class="sky-trees" />
@@ -160,7 +156,6 @@ function Cliff({ id }: { id: string }) {
       <path d="M222 196 L250 190 L278 182 L306 174 L334 166 L362 158 L362 360 L238 360 L234 332 L240 304 L230 278 L236 250 L226 226Z" class="sky-front" />
       <path d="M222 196 L250 190 L254 236 L248 280 L252 320 L246 360 L238 360 L234 332 L240 304 L230 278 L236 250 L226 226Z" class="sky-lit" />
       <path d="M276 184 L286 182 L290 250 L284 310 L290 360 L274 360 L278 300 L272 240Z M316 172 L332 168 L336 240 L330 300 L338 360 L318 360 L322 290 L314 230Z" class="sky-shade" />
-      <path d="M262 196 L266 250 L260 300 M300 182 L304 236 L298 280 M346 170 L350 230 L344 290 M240 220 L244 260" class="sky-crease" />
       <path d="M238 256 L262 252 L266 258 L244 262Z M286 232 L312 228 L316 234 L292 237Z M246 304 L276 300 L280 306 L252 309Z M330 266 L352 262 L356 268 L336 271Z" class="sky-snow" />
       <path d="M292 237 L316 234 L316 238 L296 240Z M336 271 L356 268 L356 272 L340 274Z" class="sky-snow-shade" />
       {/* snow on top, overhanging the edge as a cornice */}
@@ -185,8 +180,6 @@ function Twins({ id }: { id: string }) {
       <path d="M20 360 L150 246 L196 150 L222 192 L250 176 L282 120 L322 196 L362 222 L362 360Z" class="sky-front" />
       <path d="M196 150 L222 192 L214 260 L200 360 L180 360 L196 240Z M282 120 L322 196 L362 222 L362 360 L320 360 L300 240Z" class="sky-shade" />
       <path d="M196 150 L150 246 L176 244 L204 196 L212 180Z M282 120 L250 176 L270 182 L286 150Z" class="sky-lit" />
-      <path d="M120 300 l40 -6 M230 250 l30 -8 M270 290 l40 4 M300 236 l30 6" class="sky-strata" />
-      <path d="M192 210 L198 262 L192 320 M280 180 L286 236 M248 196 L246 230" class="sky-crease" />
       <path d={left.lit} class="sky-snow" /><path d={left.shade} class="sky-snow-shade" />
       <path d={right.lit} class="sky-snow" /><path d={right.shade} class="sky-snow-shade" />
       <path d="M222 192 L236 186 L250 176 L244 192 L232 198Z" class="sky-snow-shade" />
