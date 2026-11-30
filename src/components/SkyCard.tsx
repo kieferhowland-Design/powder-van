@@ -1,46 +1,26 @@
 import type { ComponentChildren } from "preact";
 
 /**
- * The Bluebird sky card: a rounded card of open sky with a soft sun (a moon in dark mode) and two
- * layers of snowcapped peaks over a snowfield with one carved line. Text sits in the open sky at the
- * top. `seed` shifts the peaks so each stop gets its own skyline; `size` sets the height.
+ * The Bluebird sky card, drawn exactly as in the approved B+ mockup: open sky with a soft sun (a moon
+ * in dark mode), a light back range and a deep blue front range with jagged snowcaps, a snowfield and
+ * one carved line. Shorter cards crop the sky, never the mountains. Odd `seed`s mirror the scene so
+ * neighbouring stops don't look identical.
  */
 export function SkyCard({ seed = 0, size = "lg", label, children }: { seed?: number; size?: "lg" | "md" | "sm"; label?: string; children?: ComponentChildren }) {
   const H = size === "lg" ? 360 : size === "md" ? 270 : 190;
-  const rnd = (i: number) => { const x = Math.sin((seed + 1) * 91.3 + i * 37.7) * 10000; return x - Math.floor(x); };
-  // Peaks stay in the bottom third so text above sits on plain sky. Snowcaps follow each slope.
-  const peaks = (base: number, amp: number, n: number, phase: number) => {
-    const step = 362 / n;
-    const pts: [number, number][] = [[-10, base]];
-    for (let i = 0; i < n; i++) {
-      const x = -10 + step * (i + 0.5) + (rnd(i + phase) - 0.5) * step * 0.3;
-      pts.push([x, base - amp * (0.55 + rnd(i + phase + 9) * 0.45)]);
-      pts.push([-10 + step * (i + 1), base - amp * 0.12 * rnd(i + phase + 3)]);
-    }
-    pts.push([372, base]);
-    const caps: string[] = [];
-    for (let k = 1; k < pts.length - 1; k += 2) {
-      const [px, py] = pts[k], [lx, ly] = pts[k - 1], [rx, ry] = pts[k + 1];
-      const f = 0.28, at = (x0: number, y0: number, t: number) => [px + (x0 - px) * t, py + (y0 - py) * t];
-      const [Lx, Ly] = at(lx, ly, f), [Rx, Ry] = at(rx, ry, f), [L2x, L2y] = at(lx, ly, f * 0.62), [R2x, R2y] = at(rx, ry, f * 0.7);
-      caps.push(`M${px} ${py} L${Rx} ${Ry} L${(R2x + px) / 2} ${R2y + 3} L${px} ${(Ly + Ry) / 2 - 2} L${(L2x + px) / 2} ${L2y + 4} L${Lx} ${Ly}Z`);
-    }
-    return { body: `M${pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L")} L372 ${H} L-10 ${H}Z`, caps: caps.join(" ") };
-  };
-  const back = peaks(H * 0.86, H * (size === "sm" ? 0.26 : 0.22), 4, 0);
-  const front = peaks(H * 0.93, H * (size === "sm" ? 0.2 : 0.16), 3, 20);
-  const field = `M0 ${H} L0 ${H - H * 0.08} C 80 ${H - H * 0.14}, 160 ${H - H * 0.12}, 230 ${H - H * 0.07} S 330 ${H - H * 0.05}, 362 ${H - H * 0.1} L362 ${H}Z`;
-  const tx = 150 + rnd(5) * 80;
+  const mirror = seed % 2 === 1;
   return (
     <section class={`sky sky-${size}`} aria-label={label}>
-      <svg viewBox={`0 0 362 ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx={312 - rnd(7) * 30} cy={H * 0.14} r={size === "sm" ? 12 : 18} class="sky-orb" />
-        <path d={back.body} class="sky-back" />
-        <path d={back.caps} class="sky-snow" />
-        <path d={front.body} class="sky-front" />
-        <path d={front.caps} class="sky-snow" />
-        <path d={field} class="sky-snow" />
-        <path d={`M${tx} ${H - H * 0.07} q 8 6 0 11 q -9 5 2 11`} class="sky-track" />
+      <svg viewBox="0 0 362 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="312" cy={360 - H + 48} r="18" class="sky-orb" />
+        <g transform={`translate(0 30)${mirror ? " translate(362 0) scale(-1 1)" : ""}`}>
+          <path d="M0 250 L46 206 L76 222 L124 168 L160 200 L204 150 L248 196 L286 176 L362 226 L362 330 L0 330Z" class="sky-back" />
+          <path d="M124 168 L136 184 L128 190 L144 194 L160 200 L150 204 L138 198 L126 202 L118 186Z M204 150 L218 168 L208 172 L226 180 L248 196 L232 192 L216 186 L206 188 L196 168Z" class="sky-snow" />
+          <path d="M0 290 L70 230 L110 252 L170 196 L218 238 L268 210 L362 266 L362 330 L0 330Z" class="sky-front" />
+          <path d="M170 196 L184 214 L176 220 L194 226 L218 238 L200 236 L186 230 L174 234 L162 216Z M70 230 L82 246 L74 250 L92 254 L110 252 L94 258 L80 256 L66 248Z" class="sky-snow" />
+          <path d="M0 330 L0 302 C 80 280, 160 284, 230 300 S 330 306, 362 294 L362 330Z" class="sky-snow" />
+          <path d="M182 300 q 8 8 0 14 q -9 6 2 14" class="sky-track" />
+        </g>
       </svg>
       <div class="sky-content">{children}</div>
     </section>

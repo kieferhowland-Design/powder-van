@@ -20,7 +20,7 @@ export function PrepView({ trip }: { trip: Trip }) {
 
   return (
     <div class="wrap">
-      <SkyCard size="sm" seed={11} label="Before you go">
+      <SkyCard size="md" seed={11} label="Before you go">
         <span class="sky-eyebrow">Bookings, passes, tires</span>
         <span class="sky-title big">Before you go</span>
       </SkyCard>
