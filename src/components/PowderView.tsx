@@ -4,6 +4,7 @@ import { cachedIntel, fetchIntel, safeHttps, type Intel } from "../lib/intel";
 import { actions, type Scope } from "../lib/store";
 import type { Forecast, HourlySeries, Place, Trip, Units } from "../lib/types";
 import { ago, type ForecastStatus } from "../lib/useForecast";
+import { Band } from "./Band";
 import { Bars } from "./Bars";
 import { Icon } from "./Icon";
 
@@ -23,7 +24,6 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
   const U = snowUnit(units);
   const [sort, setSort] = useState<Sort>("next72");
   const [open, setOpen] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
 
   // One lookup for every number on this screen, so a place shows the same figures wherever it appears.
   // The trip forecast is fresher for trip places, so it wins over the North America scan.
@@ -39,7 +39,7 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
     .filter((r): r is Row => r !== null)
     .sort((a, b) => sort === "next72" ? b.s.next72 - a.s.next72 || b.s.last24 - a.s.last24 : b.s.last24 - a.s.last24 || b.s.next72 - a.s.next72);
   const hero = rows[0] ?? null;
-  const limit = scope === "na" && !showAll ? 15 : rows.length;
+  const limit = scope === "na" ? 10 : rows.length;
   const max = Math.max(5, ...rows.slice(0, limit).flatMap(r => dailyBars(r.series).map(b => b.snow)));
   const loading = (scope === "na" ? naStatus : status).kind === "loading" && !rows.length;
   const fetchedAt = scope === "na" ? (naFc ?? fc)?.fetchedAt : fc?.fetchedAt;
@@ -58,6 +58,7 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
   if (scope === "trip" && !tripPlaces.length) {
     return (
       <div class="wrap">
+        <SnowReport />
         <Controls scope={scope} sort={sort} setSort={setSort} />
         <div class="empty" style={{ marginTop: "16px" }}><b>No places in this trip yet.</b> Add resorts in Plan, or switch to North America and add from there.</div>
         <div class="btnrow"><button class="primary" onClick={goPlan}><Icon name="plus" />Add places</button></div>
@@ -67,6 +68,7 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
 
   return (
     <div class="wrap">
+      <SnowReport />
       <Controls scope={scope} sort={sort} setSort={setSort} />
 
       {hero ? (
@@ -135,11 +137,6 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
           })}
         </ol>
       ) : !loading ? <div class="empty" style={{ marginTop: "12px" }}>No forecast yet. Tap Refresh once you have signal.</div> : null}
-      {scope === "na" && rows.length > 15 ? (
-        <div class="btnrow"><button class="secondary" onClick={() => setShowAll(!showAll)}>{showAll ? "Show top 15" : `Show all ${rows.length}`}</button></div>
-      ) : null}
-
-      <IntelCard />
 
       <details class="about">
         <summary>About these numbers</summary>
@@ -163,29 +160,51 @@ function Controls({ scope, sort, setSort }: { scope: Scope; sort: Sort; setSort:
   );
 }
 
-function IntelCard() {
+/** The morning forecaster report, set over the mountain scene at the top of the Powder tab. */
+function SnowReport() {
   const [intel, setIntel] = useState<Intel | null>(cachedIntel);
-  const [open, setOpen] = useState(false);
+  const [all, setAll] = useState(false);
   useEffect(() => { fetchIntel().then(setIntel); }, []);
-  if (!intel?.picks?.length) return null;
-  const when = new Date(intel.updated);
-  const old = Date.now() - +when > 3 * 86400000;
+  const when = intel ? new Date(intel.updated) : null;
+  const day = when && !isNaN(+when) ? when.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "";
+  const old = when ? Date.now() - +when > 3 * 86400000 : false;
+  const picks = intel?.picks ?? [];
+  const shown = all ? picks.slice(0, 6) : picks.slice(0, 3);
   return (
-    <section class="intel" aria-label="Forecaster report">
-      <button class="intel-hd" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span class="lab">Forecaster report · {isNaN(+when) ? "" : when.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}{old ? " · old" : ""}</span>
-        {intel.headline ? <span class="hl">{intel.headline}</span> : null}
-        <span class="textbtn">{open ? "Hide picks" : `${intel.picks.length} picks`}<Icon name={open ? "up" : "down"} /></span>
-      </button>
-      {open ? (
-        <ol>
-          {intel.picks.slice(0, 6).map((p, i) => (
-            <li key={i}><b>{p.place}</b>{p.region ? <span class="rg"> {p.region}</span> : null}<p>{p.why}</p>
-              {safeHttps(p.url) ? <a class="link" href={safeHttps(p.url)} target="_blank" rel="noopener"><Icon name="link" />{p.source || "Source"}</a> : null}</li>
-          ))}
-          {intel.note ? <li class="note">{intel.note}</li> : null}
-        </ol>
+    <>
+      <div class="bleed">
+        <Band seed={7} tall>
+          {picks.length ? (
+            <>
+              <span class="eyebrow">Today's snow report{day ? ` · ${day}` : ""}{old ? " · not updated recently" : ""}</span>
+              {intel?.headline ? <span class="big">{intel.headline}</span> : null}
+            </>
+          ) : (
+            <>
+              <span class="eyebrow">Untracked</span>
+              <span class="big">Find the deepest snow. Know where to sleep.</span>
+            </>
+          )}
+        </Band>
+      </div>
+      {picks.length ? (
+        <section class="report" aria-label="Forecaster picks">
+          <ol>
+            {shown.map((p, i) => (
+              <li key={i}>
+                <span class="n">{i + 1}</span>
+                <div>
+                  <b>{p.place}</b>{p.region ? <span class="rg">{p.region}</span> : null}
+                  <p>{p.why}</p>
+                  {safeHttps(p.url) ? <a class="link" href={safeHttps(p.url)} target="_blank" rel="noopener"><Icon name="link" />{p.source || "Source"}</a> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {all && intel?.note ? <p class="note">{intel.note}</p> : null}
+          {picks.length > 3 || intel?.note ? <button class="textbtn" onClick={() => setAll(!all)}>{all ? "Show less" : `Show all ${picks.length} picks`}<Icon name={all ? "up" : "down"} /></button> : null}
+        </section>
       ) : null}
-    </section>
+    </>
   );
 }
