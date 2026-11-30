@@ -66,7 +66,22 @@ function trees(x0: number, x1: number, y: number, h: number, n: number) {
   return out.join(" ");
 }
 
-export function SkyCard({ seed = 0, size = "lg", scene = "range", label, children }: { seed?: number; size?: "lg" | "md" | "sm"; scene?: "range" | "closeup"; label?: string; children?: ComponentChildren }) {
+export type CloseupArt = "summit" | "cliff" | "twins";
+const ARTS: CloseupArt[] = ["summit", "cliff", "twins"];
+
+/** Which close-up a destination gets. Tied to the place, not its position, so reordering stops keeps each picture. */
+const ART_FOR: Record<string, CloseupArt> = {
+  jackson: "cliff", bigsky: "summit", red: "twins", sunpeaks: "summit", silverstar: "cliff",
+  revelstoke: "twins", lakelouise: "summit", sunshine: "cliff", panorama: "twins",
+};
+export function artFor(placeId: string): CloseupArt {
+  if (ART_FOR[placeId]) return ART_FOR[placeId];
+  let h = 0;
+  for (const ch of placeId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return ARTS[h % 3];
+}
+
+export function SkyCard({ seed = 0, size = "lg", scene = "range", art = "summit", label, children }: { seed?: number; size?: "lg" | "md" | "sm"; scene?: "range" | "closeup"; art?: CloseupArt; label?: string; children?: ComponentChildren }) {
   const H = size === "lg" ? 360 : size === "md" ? 270 : 190;
   const id = `sk${++uid}`;
   const mirror = seed % 2 === 1;
@@ -83,7 +98,7 @@ export function SkyCard({ seed = 0, size = "lg", scene = "range", label, childre
         </defs>
         <rect width="362" height="360" fill={`url(#${id}s)`} />
         {scene === "range" ? <><circle cx="312" cy={360 - H + 48} r="26" class="sky-glow" filter={`url(#${id}g)`} /><circle cx="312" cy={360 - H + 48} r="16" class="sky-orb" /></> : null}
-        {scene === "range" ? <Range id={id} mirror={mirror} /> : seed % 3 === 0 ? <Summit id={id} /> : seed % 3 === 1 ? <Cliff id={id} /> : <Twins id={id} />}
+        {scene === "range" ? <Range id={id} mirror={mirror} /> : art === "summit" ? <Summit id={id} /> : art === "cliff" ? <Cliff id={id} /> : <Twins id={id} />}
       </svg>
       <div class="sky-content">{children}</div>
     </section>
