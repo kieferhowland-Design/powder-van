@@ -16,7 +16,7 @@ export function useEffectiveTheme(pref: ThemePref): "light" | "dark" {
   useEffect(() => {
     const root = document.documentElement;
     if (pref === "system") delete root.dataset.theme; else root.dataset.theme = pref;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", eff === "dark" ? "#000000" : "#1f6fc4");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", eff === "dark" ? "#000000" : "#eaf1f8");
   }, [pref, eff]);
   return eff;
 }

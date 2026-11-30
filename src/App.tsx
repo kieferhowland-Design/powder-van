@@ -93,7 +93,7 @@ export function App() {
       <div class="app">
         <header>
           <button class="hdr-trip" onClick={() => setModal({ kind: "trips" })} aria-label={`Trip: ${trip.name}. Switch trips`}>
-            <h1>Un<span>tracked</span></h1>
+            <h1>untracked<span>.</span></h1>
             <small>{trip.name}<Icon name="caret" /></small>
           </button>
           <div class="hdr-actions">
@@ -123,7 +123,7 @@ export function App() {
 
         <nav class="tabs" role="tablist" aria-label="Sections">
           {TABS.map(([t, icon, label]) => (
-            <button key={t} id={`t-${t}`} role="tab" aria-selected={tab === t} aria-controls={`v-${t}`} onClick={() => setTab(t)}><Icon name={icon} />{label}</button>
+            <button key={t} id={`t-${t}`} role="tab" aria-selected={tab === t} aria-controls={`v-${t}`} onClick={() => setTab(t)}><Icon name={icon} /><span>{label}</span></button>
           ))}
         </nav>
       </div>

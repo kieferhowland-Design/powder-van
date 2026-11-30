@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { actions } from "../lib/store";
 import type { Trip } from "../lib/types";
-import { Band } from "./Band";
+import { SkyCard } from "./SkyCard";
 import { Icon } from "./Icon";
 
 const CANADA = /\b(BC|AB|Alberta|British Columbia|Quebec|Ontario|Yukon|Newfoundland|Nova Scotia|New Brunswick|Canada)\b/i;
@@ -20,8 +20,10 @@ export function PrepView({ trip }: { trip: Trip }) {
 
   return (
     <div class="wrap">
-      <Band region="Bookings, passes, tires" seed={11} />
-      <h2>Before you go</h2>
+      <SkyCard size="sm" seed={11} label="Before you go">
+        <span class="sky-eyebrow">Bookings, passes, tires</span>
+        <span class="sky-title big">Before you go</span>
+      </SkyCard>
 
       <h3>Booking checklist {trip.checklist.length ? <span class="progress">{done} of {trip.checklist.length}</span> : null}</h3>
       <div class="check">

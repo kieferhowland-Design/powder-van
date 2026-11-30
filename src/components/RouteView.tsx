@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
 import { FLAG_LABEL, dailyBars, flagFor, placeKey, snow, snowUnit, stats, temp } from "../lib/forecast";
 import type { Forecast, ResortStatus, SpotTag, Stop, Trip, Units } from "../lib/types";
-import { Band } from "./Band";
+import { SkyCard } from "./SkyCard";
 import { Bars } from "./Bars";
 import { Icon } from "./Icon";
 
@@ -67,8 +67,10 @@ export function RouteView({ trip, units, fc, index, setIndex, editStop, goPlan }
       <main class="track" ref={track} tabIndex={0} aria-label="Route stops. Swipe or use arrow keys." onKeyDown={onKey}>
         <section class="slide" aria-label="Route overview">
           <div class="wrap">
-            <Band region={trip.stops.length ? `${trip.stops[0].name} → ${trip.stops[trip.stops.length - 1].name}` : "No stops yet"} seed={0} />
-            <h2>{trip.name}</h2>
+            <SkyCard size="md" seed={0} label={trip.name}>
+              <span class="sky-eyebrow">{trip.stops.length ? `${trip.stops[0].name} → ${trip.stops[trip.stops.length - 1].name}` : "No stops yet"}</span>
+              <span class="sky-title big">{trip.name}</span>
+            </SkyCard>
             {trip.stops.length ? (
               <>
                 <p class="lede">{trip.stops.length} {trip.stops.length === 1 ? "stop" : "stops"}{trip.watch.length ? `, plus ${trip.watch.length} forecast-only` : ""}. Swipe for each stop.</p>
@@ -109,8 +111,11 @@ function StopSlide({ stop, i, units, fc, edit }: { stop: Stop; i: number; units:
   return (
     <section class="slide" id={`stop-${stop.id}`} aria-label={`Stop ${i + 1}: ${stop.name}`}>
       <div class="wrap">
-        <Band num={i + 1} region={stop.region} seed={i + 1} />
-        <h2>{stop.name}</h2>
+        <SkyCard size="md" seed={i + 1} label={`Stop ${i + 1}: ${stop.name}`}>
+          <span class="sky-eyebrow">Stop {i + 1}{stop.region ? ` · ${stop.region}` : ""}</span>
+          <span class="sky-title big">{stop.name}</span>
+          {x ? <span class="sky-pill">{snow(x.next72, units)} {U} next 72 hrs{x.last24 >= 1.27 ? ` · ${snow(x.last24, units)} ${U} fresh` : ""}</span> : null}
+        </SkyCard>
         {d ? (() => { const [cls, icon, label] = STATUS[d.status]; return <div class={`pill ${cls}`}><Icon name={icon} /><span>{label}.{d.statusText ? ` ${d.statusText}` : ""}</span></div>; })() : null}
 
         {d ? (
