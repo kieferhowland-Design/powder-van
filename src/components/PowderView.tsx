@@ -4,7 +4,7 @@ import { cachedIntel, fetchIntel, safeHttps, type Intel } from "../lib/intel";
 import { actions, type Scope } from "../lib/store";
 import type { Forecast, HourlySeries, Place, Trip, Units } from "../lib/types";
 import { ago, type ForecastStatus } from "../lib/useForecast";
-import { Peak } from "./Peak";
+import { Hero } from "./Hero";
 import { Bars } from "./Bars";
 import { Icon } from "./Icon";
 
@@ -34,14 +34,16 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
   const stopNo = (p: Place) => trip.stops.findIndex(s => placeKey(s) === placeKey(p)) + 1;
   const watching = (p: Place) => trip.watch.some(w => placeKey(w) === placeKey(p));
 
-  const pool = scope === "na" ? naPlaces : tripPlaces;
-  const rows: Row[] = pool
+  const toRows = (places: Place[]): Row[] => places
     .map(place => { const series = byKey[placeKey(place)]; const s = stats(series); return s && series ? { place, s, series } : null; })
     .filter((r): r is Row => r !== null)
     .sort((a, b) => sort === "next72" ? b.s.next72 - a.s.next72 || b.s.last24 - a.s.last24 : b.s.last24 - a.s.last24 || b.s.next72 - a.s.next72);
+  // "My trip" ranks the route stops; forecast-only places get their own Watching section below.
+  const rows = toRows(scope === "na" ? naPlaces : trip.stops);
+  const watchRows = toRows(trip.watch);
   const hero = rows[0] ?? null;
   const limit = scope === "na" ? 10 : rows.length;
-  const max = Math.max(5, ...rows.slice(0, limit).flatMap(r => dailyBars(r.series).map(b => b.snow)));
+  const max = Math.max(5, ...[...rows.slice(0, limit), ...watchRows].flatMap(r => dailyBars(r.series).map(b => b.snow)));
   const loading = (scope === "na" ? naStatus : status).kind === "loading" && !rows.length;
   const fetchedAt = scope === "na" ? (naFc ?? fc)?.fetchedAt : fc?.fetchedAt;
   const bad = [status, naStatus].find(x => x.kind === "offline" || x.kind === "none");
@@ -62,27 +64,75 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
     return n ? <span class="chip-s">Stop {n}</span> : watching(p) ? <span class="chip-s">Watching</span> : null;
   };
   const metric = (r: Row) => (sort === "next72" ? r.s.next72 : r.s.last24);
+  const h = new Date().getHours();
+  const top = (
+    <>
+      <div class="bleed"><Hero eyebrow={h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"} title="Find the deepest snow" /></div>
+      <Controls scope={scope} sort={sort} setSort={setSort} />
+      {statusLine}
+    </>
+  );
 
-  if (scope === "trip" && !tripPlaces.length) {
+  const renderRow = (r: Row, i: number | null) => {
+    const k = placeKey(r.place);
+    const isOpen = open === k;
+    const f = flagFor(r.s.next72);
+    return (
+      <li key={k} class={`pr${isOpen ? " open" : ""}${tripKeys.has(k) ? " mine" : ""}`}>
+        <button class="pr-top" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : k)}>
+          <span class="rk">{i === null ? <Icon name="eye" /> : i + 1}</span>
+          <span class="pr-name"><span class="nm">{r.place.name}</span><span class="rg">{r.place.region}{i === null ? null : tag(r.place)}</span></span>
+          <span class="pr-amt"><b>{snow(metric(r), units)}</b><small>{U}</small></span>
+        </button>
+        {isOpen ? (
+          <div class="pr-more">
+            <Bars bars={dailyBars(r.series)} max={max} units={units} />
+            <div class="facts">
+              <span><small>Next 72 hrs</small><b>{snow(r.s.next72, units)} {U}</b></span>
+              <span><small>Last 24 hrs</small><b>{snow(r.s.last24, units)} {U}</b></span>
+              <span><small>Temp</small><b>{temp(r.s.lo, units)}/{temp(r.s.hi, units)}</b></span>
+              {r.s.wind !== null ? <span><small>Wind</small><b>{wind(r.s.wind, units)}</b></span> : <span><small>Outlook</small><b class={`fl-${f}`}>{FLAG_LABEL[f]}</b></span>}
+            </div>
+            <div class="pr-acts">
+              {stopNo(r.place) ? <button class="secondary" onClick={() => openStop(trip.stops[stopNo(r.place) - 1].id)}><Icon name="r" />Open stop</button>
+                : watching(r.place) ? null
+                : <><button class="secondary" onClick={() => add(r.place, "stop")}><Icon name="plus" />Add to route</button><button class="secondary" onClick={() => add(r.place, "watch")}><Icon name="eye" />Watch</button></>}
+              <a class="textbtn" href={`https://www.google.com/search?q=${encodeURIComponent(`${r.place.name} snow report`)}`} target="_blank" rel="noopener"><Icon name="link" />Snow report</a>
+            </div>
+          </div>
+        ) : null}
+      </li>
+    );
+  };
+  const watchSection = trip.watch.length ? (
+    <>
+      <div class="list-hd-row"><h3 class="list-hd">Watching</h3><button class="textbtn" onClick={goPlan}>Edit</button></div>
+      {watchRows.length
+        ? <ul class="pr-list" aria-label="Places you're watching">{watchRows.map(r => renderRow(r, null))}</ul>
+        : <div class="empty">{trip.watch.map(w => w.name).join(", ")}. Forecast loading.</div>}
+    </>
+  ) : null;
+
+  if (scope === "trip" && !trip.stops.length) {
     return (
       <div class="wrap">
-        <Topper intel={intel}>{statusLine}</Topper>
-        <Controls scope={scope} sort={sort} setSort={setSort} />
-        <div class="empty" style={{ marginTop: "16px" }}><b>No places in this trip yet.</b> Add resorts in Plan, or switch to North America and add from there.</div>
-        <div class="btnrow"><button class="primary" onClick={goPlan}><Icon name="plus" />Add places</button></div>
+        {top}
+        <div class="empty" style={{ marginTop: "16px" }}><b>No stops in this trip yet.</b> Add resorts in Plan, or switch to North America and add from there.</div>
+        <div class="btnrow"><button class="primary" onClick={goPlan}><Icon name="plus" />Add stops</button></div>
+        <ReportCard intel={intel} />
+        {watchSection}
       </div>
     );
   }
 
   return (
     <div class="wrap">
-      <Topper intel={intel}>{statusLine}</Topper>
-      <Controls scope={scope} sort={sort} setSort={setSort} />
+      {top}
 
       {hero ? (
         <section class="best" aria-label="Number one right now">
           <span class="lab">#1 · {SORT_LABEL[sort]} · {scope === "na" ? "North America" : trip.name}</span>
-          <div class="row">
+          <div class="best-row">
             <span class="name">{hero.place.name}</span>
             <span class="amt">{snow(metric(hero), units)}<small>{U}</small></span>
           </div>
@@ -107,43 +157,15 @@ export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, n
       <ReportCard intel={intel} />
 
       {rows.length ? (
-        <h3 class="list-hd">{scope === "na" ? "Top 10 in North America" : "Your trip"} · {SORT_LABEL[sort].toLowerCase()}</h3>
+        <h3 class="list-hd">{scope === "na" ? "Top 10 in North America" : "Your stops"} · {SORT_LABEL[sort].toLowerCase()}</h3>
       ) : null}
       {rows.length ? (
         <ol class="pr-list" aria-label={`Ranked by ${SORT_LABEL[sort].toLowerCase()}`}>
-          {rows.slice(0, limit).map((r, i) => {
-            const k = placeKey(r.place);
-            const isOpen = open === k;
-            const f = flagFor(r.s.next72);
-            return (
-              <li key={k} class={`pr${isOpen ? " open" : ""}${tripKeys.has(k) ? " mine" : ""}`}>
-                <button class="pr-top" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : k)}>
-                  <span class="rk">{i + 1}</span>
-                  <span class="pr-name"><span class="nm">{r.place.name}</span><span class="rg">{r.place.region}{tag(r.place)}</span></span>
-                  <span class="pr-amt"><b>{snow(metric(r), units)}</b><small>{U}</small></span>
-                </button>
-                {isOpen ? (
-                  <div class="pr-more">
-                    <Bars bars={dailyBars(r.series)} max={max} units={units} />
-                    <div class="facts">
-                      <span><small>Next 72 hrs</small><b>{snow(r.s.next72, units)} {U}</b></span>
-                      <span><small>Last 24 hrs</small><b>{snow(r.s.last24, units)} {U}</b></span>
-                      <span><small>Temp</small><b>{temp(r.s.lo, units)}/{temp(r.s.hi, units)}</b></span>
-                      {r.s.wind !== null ? <span><small>Wind</small><b>{wind(r.s.wind, units)}</b></span> : <span><small>Outlook</small><b class={`fl-${f}`}>{FLAG_LABEL[f]}</b></span>}
-                    </div>
-                    <div class="pr-acts">
-                      {stopNo(r.place) ? <button class="secondary" onClick={() => openStop(trip.stops[stopNo(r.place) - 1].id)}><Icon name="r" />Open stop</button>
-                        : watching(r.place) ? null
-                        : <><button class="secondary" onClick={() => add(r.place, "stop")}><Icon name="plus" />Add to route</button><button class="secondary" onClick={() => add(r.place, "watch")}><Icon name="eye" />Watch</button></>}
-                      <a class="textbtn" href={`https://www.google.com/search?q=${encodeURIComponent(`${r.place.name} snow report`)}`} target="_blank" rel="noopener"><Icon name="link" />Snow report</a>
-                    </div>
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
+          {rows.slice(0, limit).map((r, i) => renderRow(r, i))}
         </ol>
       ) : !loading ? <div class="empty" style={{ marginTop: "12px" }}>No forecast yet. Tap Refresh once you have signal.</div> : null}
+
+      {watchSection}
 
       <details class="about">
         <summary>About these numbers</summary>
@@ -160,8 +182,8 @@ function Controls({ scope, sort, setSort }: { scope: Scope; sort: Sort; setSort:
         <button aria-pressed={scope === "na"} onClick={() => actions.setScope("na")}>North America</button>
         <button aria-pressed={scope === "trip"} onClick={() => actions.setScope("trip")}>My trip</button>
       </div>
-      <div class="seg small" role="group" aria-label="Rank by">
-        {(Object.keys(SORT_LABEL) as Sort[]).map(s => <button key={s} aria-pressed={sort === s} onClick={() => setSort(s)}>{s === "next72" ? "72 hrs" : "24 hrs"}</button>)}
+      <div class="seg seg-sm" role="group" aria-label="Rank by">
+        {(Object.keys(SORT_LABEL) as Sort[]).map(s => <button key={s} aria-pressed={sort === s} onClick={() => setSort(s)} aria-label={SORT_LABEL[s]}>{s === "next72" ? "72h" : "24h"}</button>)}
       </div>
     </div>
   );
@@ -171,23 +193,6 @@ function useIntel() {
   const [intel, setIntel] = useState<Intel | null>(cachedIntel);
   useEffect(() => { fetchIntel().then(setIntel); }, []);
   return intel;
-}
-
-/** Top of the Powder tab: key information on the left, one big mountain on the right. */
-function Topper({ intel, children }: { intel: Intel | null; children: preact.ComponentChildren }) {
-  const when = intel ? new Date(intel.updated) : null;
-  const fresh = when && !isNaN(+when) && Date.now() - +when < 3 * 86400000;
-  const day = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
-  return (
-    <section class="topper">
-      <div class="tp-text">
-        <span class="eyebrow">{day}</span>
-        <h2>{fresh && intel?.headline ? intel.headline : "Find the deepest snow. Know where to sleep."}</h2>
-        {children}
-      </div>
-      <Peak />
-    </section>
-  );
 }
 
 /** The morning forecaster picks, under the #1 box. */
@@ -202,6 +207,7 @@ function ReportCard({ intel }: { intel: Intel | null }) {
   return (
     <section class="report" aria-label="Snow report">
       <div class="report-hd"><h3>Snow report</h3><span>{day}{old ? " · not updated recently" : ""}</span></div>
+      {intel?.headline && !old ? <p class="report-hl">{intel.headline}</p> : null}
       <ol>
         {shown.map((p, i) => (
           <li key={i}>
