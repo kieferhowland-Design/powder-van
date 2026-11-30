@@ -111,7 +111,7 @@ function StopSlide({ stop, i, units, fc, edit }: { stop: Stop; i: number; units:
   return (
     <section class="slide" id={`stop-${stop.id}`} aria-label={`Stop ${i + 1}: ${stop.name}`}>
       <div class="wrap">
-        <SkyCard size="md" seed={i + 1} label={`Stop ${i + 1}: ${stop.name}`}>
+        <SkyCard size="md" scene="closeup" seed={i} label={`Stop ${i + 1}: ${stop.name}`}>
           <span class="sky-eyebrow">Stop {i + 1}{stop.region ? ` · ${stop.region}` : ""}</span>
           <span class="sky-title big">{stop.name}</span>
           {x ? <span class="sky-pill">{snow(x.next72, units)} {U} next 72 hrs{x.last24 >= 1.27 ? ` · ${snow(x.last24, units)} ${U} fresh` : ""}</span> : null}
