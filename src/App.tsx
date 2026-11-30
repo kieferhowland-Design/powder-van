@@ -13,6 +13,7 @@ import { decodeTrip, isImportHash } from "./lib/share";
 import { actions, activeTrip, useAppState } from "./lib/store";
 import type { Place, Trip } from "./lib/types";
 import { useForecast } from "./lib/useForecast";
+import { useEffectiveTheme } from "./lib/theme";
 
 type Tab = "powder" | "route" | "plan" | "prep";
 type Modal =
@@ -41,6 +42,7 @@ export function App() {
   }, [tripPlaces.map(placeKey).join("|")]);
   const na = useForecast(naPlaces, SCAN_RANGE, "pv2.na", 60 * 60 * 1000);
   const install = useInstallKind();
+  const theme = useEffectiveTheme(state.theme);
 
   const initial = parseHash(location.hash);
   const [tab, setTabState] = useState<Tab>(initial.tab);
@@ -96,15 +98,16 @@ export function App() {
           </button>
           <div class="hdr-actions">
             {install !== "installed" ? <button class="iconbtn" onClick={() => setModal({ kind: "install" })} aria-label="Add to home screen"><Icon name="home" /></button> : null}
+            <button class="iconbtn" onClick={() => actions.setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}><Icon name={theme === "dark" ? "sun" : "moon"} /></button>
             <button class="unit" onClick={() => actions.setUnits(state.units === "imperial" ? "metric" : "imperial")} aria-label={`Units: ${state.units === "imperial" ? "inches and Fahrenheit" : "centimeters and Celsius"}. Switch`}>
-              <b class={state.units === "imperial" ? "on" : ""}>IN · °F</b><b class={state.units === "metric" ? "on" : ""}>CM · °C</b>
+              <b class={state.units === "imperial" ? "on" : ""}>IN</b><b class={state.units === "metric" ? "on" : ""}>CM</b>
             </button>
           </div>
         </header>
 
         <div class="views">
           <section class="view" role="tabpanel" id="v-powder" aria-labelledby="t-powder" hidden={tab !== "powder"}>
-            <div class="scroll"><PowderView trip={trip} units={state.units} fc={fc} status={status} reload={() => { reload(); na.reload(); }} naPlaces={naPlaces} naFc={na.fc} naStatus={na.status} openStop={openStop} goPlan={() => setTab("plan")} toast={toast} /></div>
+            <div class="scroll"><PowderView trip={trip} units={state.units} scope={state.scope} fc={fc} status={status} reload={() => { reload(); na.reload(); }} naPlaces={naPlaces} naFc={na.fc} naStatus={na.status} openStop={openStop} goPlan={() => setTab("plan")} toast={toast} /></div>
           </section>
           <section class="view" role="tabpanel" id="v-route" aria-labelledby="t-route" hidden={tab !== "route"}>
             {tab === "route" ? <RouteView trip={trip} units={state.units} fc={fc} index={stopIndex} setIndex={setStopIndex} editStop={editStop} goPlan={() => setTab("plan")} /> : null}

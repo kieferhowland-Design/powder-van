@@ -154,7 +154,8 @@ function StopSlide({ stop, i, units, fc, edit }: { stop: Stop; i: number; units:
             </div>
             {d.options.length ? (
               <>
-                <h3>Free and cheap spots</h3>
+                <details class="more">
+                <summary>Free and cheap spots<span class="count">{d.options.length}</span></summary>
                 <ul class="free">
                   {d.options.map((o, k) => (
                     <li key={k}>
@@ -164,13 +165,14 @@ function StopSlide({ stop, i, units, fc, edit }: { stop: Stop; i: number; units:
                     </li>
                   ))}
                 </ul>
+                </details>
               </>
             ) : null}
             {d.notes.length ? (
-              <>
-                <h3>Heads up</h3>
+              <details class="more">
+                <summary>Heads up<span class="count">{d.notes.length}</span></summary>
                 <ul class="notes">{d.notes.map((t, k) => <li key={k}><Icon name="alert" /><span>{t}</span></li>)}</ul>
-              </>
+              </details>
             ) : null}
             <p class="small">
               {d.source === "ai" ? `Researched by Claude${d.researchedAt ? ` on ${new Date(d.researchedAt).toLocaleDateString()}` : ""}. Check before you rely on it. ` : d.source === "manual" ? "Your notes. " : "Prices and policies as posted, Nov 2026. "}

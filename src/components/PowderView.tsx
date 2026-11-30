@@ -1,184 +1,191 @@
 import { useEffect, useState } from "preact/hooks";
-import { FLAG_LABEL, dailyBars, flagFor, freshest, placeKey, rank, snow, snowUnit, temp, wind, type Ranked } from "../lib/forecast";
+import { FLAG_LABEL, dailyBars, flagFor, placeKey, snow, snowUnit, stats, temp, wind, type SnowStats } from "../lib/forecast";
 import { cachedIntel, fetchIntel, safeHttps, type Intel } from "../lib/intel";
-import { actions } from "../lib/store";
-import type { Forecast, Place, Trip, Units } from "../lib/types";
+import { actions, type Scope } from "../lib/store";
+import type { Forecast, HourlySeries, Place, Trip, Units } from "../lib/types";
 import { ago, type ForecastStatus } from "../lib/useForecast";
 import { Bars } from "./Bars";
 import { Icon } from "./Icon";
 
-const TAG_WORD = { ok: "allowed", rep: "reported", no: "not allowed", pay: "paid", mem: "membership" } as const;
+type Sort = "next72" | "last24";
+const SORT_LABEL: Record<Sort, string> = { next72: "Next 72 hrs", last24: "Last 24 hrs" };
 
 interface Props {
-  trip: Trip; units: Units;
+  trip: Trip; units: Units; scope: Scope;
   fc: Forecast | null; status: ForecastStatus; reload: () => void;
-  /** North America scan: every ski area in the catalog plus the trip's places. */
   naPlaces: Place[]; naFc: Forecast | null; naStatus: ForecastStatus;
   openStop: (id: string) => void; goPlan: () => void; toast: (m: string) => void;
 }
 
-export function PowderView({ trip, units, fc, status, reload, naPlaces, naFc, naStatus, openStop, goPlan, toast }: Props) {
-  const U = snowUnit(units);
-  const tripPlaces: Place[] = [...trip.stops, ...trip.watch];
-  const inTrip = (p: Place) => tripPlaces.find(t => placeKey(t) === placeKey(p) || t.name === p.name);
-  const stopNo = (p: Place) => { const i = trip.stops.findIndex(s => placeKey(s) === placeKey(p) || s.name === p.name); return i >= 0 ? i + 1 : 0; };
+interface Row { place: Place; s: SnowStats; series: HourlySeries }
 
-  const ranked = rank(tripPlaces, fc);
-  const routeBest = ranked.find(r => trip.stops.some(s => s.id === r.place.id)) ?? null;
-  const na = rank(naPlaces, naFc);
-  const naBest = na[0] ?? null;
-  const fresh = freshest(na.length ? na : ranked);
-  const max = Math.max(5, ...ranked.flatMap(r => dailyBars(fc!.byKey[placeKey(r.place)]).map(b => b.snow)));
+export function PowderView({ trip, units, scope, fc, status, reload, naPlaces, naFc, naStatus, openStop, goPlan, toast }: Props) {
+  const U = snowUnit(units);
+  const [sort, setSort] = useState<Sort>("next72");
+  const [open, setOpen] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  // One lookup for every number on this screen, so a place shows the same figures wherever it appears.
+  // The trip forecast is fresher for trip places, so it wins over the North America scan.
+  const byKey: Record<string, HourlySeries> = { ...(naFc?.byKey ?? {}), ...(fc?.byKey ?? {}) };
+  const tripPlaces: Place[] = [...trip.stops, ...trip.watch];
+  const tripKeys = new Set(tripPlaces.map(placeKey));
+  const stopNo = (p: Place) => trip.stops.findIndex(s => placeKey(s) === placeKey(p)) + 1;
+  const watching = (p: Place) => trip.watch.some(w => placeKey(w) === placeKey(p));
+
+  const pool = scope === "na" ? naPlaces : tripPlaces;
+  const rows: Row[] = pool
+    .map(place => { const series = byKey[placeKey(place)]; const s = stats(series); return s && series ? { place, s, series } : null; })
+    .filter((r): r is Row => r !== null)
+    .sort((a, b) => sort === "next72" ? b.s.next72 - a.s.next72 || b.s.last24 - a.s.last24 : b.s.last24 - a.s.last24 || b.s.next72 - a.s.next72);
+  const hero = rows[0] ?? null;
+  const limit = scope === "na" && !showAll ? 15 : rows.length;
+  const max = Math.max(5, ...rows.slice(0, limit).flatMap(r => dailyBars(r.series).map(b => b.snow)));
+  const loading = (scope === "na" ? naStatus : status).kind === "loading" && !rows.length;
+  const fetchedAt = scope === "na" ? (naFc ?? fc)?.fetchedAt : fc?.fetchedAt;
+  const bad = [status, naStatus].find(x => x.kind === "offline" || x.kind === "none");
 
   const add = (p: Place, as: "stop" | "watch") => {
     if (as === "stop") actions.addStop(trip.id, p); else actions.addWatch(trip.id, p);
     toast(as === "stop" ? `Added ${p.name} to your route` : `Watching ${p.name}`);
   };
+  const tag = (p: Place) => {
+    const n = stopNo(p);
+    return n ? <span class="chip-s">Stop {n}</span> : watching(p) ? <span class="chip-s">Watching</span> : null;
+  };
+  const metric = (r: Row) => (sort === "next72" ? r.s.next72 : r.s.last24);
+
+  if (scope === "trip" && !tripPlaces.length) {
+    return (
+      <div class="wrap">
+        <Controls scope={scope} sort={sort} setSort={setSort} />
+        <div class="empty" style={{ marginTop: "16px" }}><b>No places in this trip yet.</b> Add resorts in Plan, or switch to North America and add from there.</div>
+        <div class="btnrow"><button class="primary" onClick={goPlan}><Icon name="plus" />Add places</button></div>
+      </div>
+    );
+  }
 
   return (
     <div class="wrap">
-      {naBest ? (
-        <BestCard r={naBest} units={units} label="Best bet in North America · next 72 hrs"
-          detail={(() => {
-            const t = inTrip(naBest.place);
-            const n = stopNo(naBest.place);
-            const s = n ? trip.stops[n - 1] : undefined;
-            if (s?.details) return `On your route. Sleep at ${s.details.sleep.name} (${TAG_WORD[s.details.sleep.tag]}).`;
-            if (n) return "On your route.";
-            if (t) return "On your forecast-only list.";
-            return `${naBest.place.region}. Not on your trip yet.`;
-          })()}
-          actions={stopNo(naBest.place)
-            ? <button class="btn" onClick={() => openStop(trip.stops[stopNo(naBest.place) - 1].id)}><Icon name="r" />Open stop {stopNo(naBest.place)}</button>
-            : inTrip(naBest.place) ? null
-            : <><button class="btn" onClick={() => add(naBest.place, "stop")}><Icon name="plus" />Add to route</button><button class="btn" onClick={() => add(naBest.place, "watch")}><Icon name="eye" />Watch</button></>}
-          extra={<>
-            {fresh && fresh.stats.last24 >= 2.5 ? <p>Freshest right now: <b>{fresh.place.name}</b>, {snow(fresh.stats.last24, units)} {U} over the last 24 hrs.</p> : null}
-            {routeBest && routeBest.place.name !== naBest.place.name ? <p>Best on your route: <b>{routeBest.place.name}</b>, {snow(routeBest.stats.next72, units)} {U}.</p> : null}
-          </>} />
-      ) : routeBest ? (
-        <BestCard r={routeBest} units={units} label="Best on your route · next 72 hrs"
-          detail={(() => { const s = trip.stops.find(x => x.id === routeBest.place.id); return s?.details ? `Sleep at ${s.details.sleep.name} (${TAG_WORD[s.details.sleep.tag]}).` : ""; })()}
-          actions={<button class="btn" onClick={() => openStop(routeBest.place.id)}><Icon name="r" />Open stop {stopNo(routeBest.place)}</button>} />
+      <Controls scope={scope} sort={sort} setSort={setSort} />
+
+      {hero ? (
+        <section class="best" aria-label="Number one right now">
+          <span class="lab">#1 · {SORT_LABEL[sort]} · {scope === "na" ? "North America" : trip.name}</span>
+          <div class="row">
+            <span class="name">{hero.place.name}</span>
+            <span class="amt">{snow(metric(hero), units)}<small>{U}</small></span>
+          </div>
+          <div class="hero-sub">
+            <span>{hero.place.region}</span>{tag(hero.place)}
+            {(sort === "next72" ? hero.s.last24 : hero.s.next72) >= 1.27 ? <>
+              <span class="dot">·</span>
+              <span>{sort === "next72" ? `${snow(hero.s.last24, units)} ${U} last 24 hrs` : `${snow(hero.s.next72, units)} ${U} next 72 hrs`}</span>
+            </> : null}
+          </div>
+          <div class="best-acts">
+            {stopNo(hero.place)
+              ? <button class="btn" onClick={() => openStop(trip.stops[stopNo(hero.place) - 1].id)}><Icon name="r" />Open stop</button>
+              : watching(hero.place) ? null
+              : <><button class="btn" onClick={() => add(hero.place, "stop")}><Icon name="plus" />Add to route</button><button class="btn" onClick={() => add(hero.place, "watch")}><Icon name="eye" />Watch</button></>}
+          </div>
+        </section>
+      ) : loading ? (
+        <div class="best skeleton" aria-busy="true"><span class="lab">Checking {scope === "na" ? "North America" : "your trip"}…</span><span class="spinner" /></div>
       ) : null}
 
-      <StatusLine status={status} fc={fc} reload={reload} />
-      <IntelCard />
+      <div class="meta-line">
+        {bad ? <span class="warn">{bad.kind === "offline" ? "Offline · saved forecast" : "No connection"}</span>
+          : <span>{fetchedAt ? `Updated ${ago(fetchedAt)}` : ""}</span>}
+        <button class="textbtn" onClick={reload} aria-label="Refresh forecast"><Icon name="reload" />Refresh</button>
+      </div>
 
-      <div class="section-hd"><h3>Your trip</h3><span class="small" style={{ margin: 0 }}>Ranked by the next 72 hrs</span></div>
-      {!tripPlaces.length ? (
-        <>
-          <div class="empty"><b>This trip has no places yet.</b> Add resorts in Plan, or add one from the North America list below.</div>
-          <div class="btnrow"><button class="primary" onClick={goPlan}><Icon name="plus" />Add places</button></div>
-        </>
-      ) : ranked.length ? (
-        <ol class="board" aria-label="Your trip, ranked by snow in the next 72 hours">
-          {ranked.map((r, i) => {
-            const stop = trip.stops.some(s => s.id === r.place.id);
-            const f = flagFor(r.stats.next72);
-            const head = (
-              <>
-                <span class="rk">{i + 1}</span>
-                <span><span class="nm">{r.place.name}</span><br /><span class="rg">{r.place.region}{r.place.region ? " · " : ""}{stop ? `stop ${stopNo(r.place)}` : "forecast only"}</span></span>
-                <span class="tot">{snow(r.stats.next72, units)}<small>{U}</small><span>next 72 hrs</span></span>
-              </>
-            );
+      {rows.length ? (
+        <ol class="pr-list" aria-label={`Ranked by ${SORT_LABEL[sort].toLowerCase()}`}>
+          {rows.slice(0, limit).map((r, i) => {
+            const k = placeKey(r.place);
+            const isOpen = open === k;
+            const f = flagFor(r.s.next72);
             return (
-              <li key={r.place.id}>
-                {stop
-                  ? <button class="top row-btn" onClick={() => openStop(r.place.id)} aria-label={`${r.place.name}, ${snow(r.stats.next72, units)} ${U} in the next 72 hours. Open stop.`}>{head}</button>
-                  : <div class="top">{head}</div>}
-                <Bars bars={dailyBars(fc!.byKey[placeKey(r.place)])} max={max} units={units} />
-                <div class="meta">
-                  <span class={`flag ${f}`}>{FLAG_LABEL[f]}</span>
-                  <span>Last 24 hrs <b>{snow(r.stats.last24, units)} {U}</b></span>
-                  <span>Week <b>{snow(r.stats.week, units)} {U}</b></span>
-                  <span><b>{temp(r.stats.lo, units)} to {temp(r.stats.hi, units)}</b></span>
-                  {r.stats.wind !== null ? <span>Wind <b>{wind(r.stats.wind, units)}</b></span> : null}
-                </div>
-                <a class="link" href={`https://www.google.com/search?q=${encodeURIComponent(`${r.place.name} snow report`)}`} target="_blank" rel="noopener"><Icon name="link" />Resort snow report</a>
+              <li key={k} class={`pr${isOpen ? " open" : ""}${tripKeys.has(k) ? " mine" : ""}`}>
+                <button class="pr-top" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : k)}>
+                  <span class="rk">{i + 1}</span>
+                  <span class="pr-name"><span class="nm">{r.place.name}</span><span class="rg">{r.place.region}{tag(r.place)}</span></span>
+                  <span class="pr-amt"><b>{snow(metric(r), units)}</b><small>{U}</small></span>
+                </button>
+                {isOpen ? (
+                  <div class="pr-more">
+                    <Bars bars={dailyBars(r.series)} max={max} units={units} />
+                    <div class="facts">
+                      <span><small>Next 72 hrs</small><b>{snow(r.s.next72, units)} {U}</b></span>
+                      <span><small>Last 24 hrs</small><b>{snow(r.s.last24, units)} {U}</b></span>
+                      <span><small>Temp</small><b>{temp(r.s.lo, units)}/{temp(r.s.hi, units)}</b></span>
+                      {r.s.wind !== null ? <span><small>Wind</small><b>{wind(r.s.wind, units)}</b></span> : <span><small>Outlook</small><b class={`fl-${f}`}>{FLAG_LABEL[f]}</b></span>}
+                    </div>
+                    <div class="pr-acts">
+                      {stopNo(r.place) ? <button class="secondary" onClick={() => openStop(trip.stops[stopNo(r.place) - 1].id)}><Icon name="r" />Open stop</button>
+                        : watching(r.place) ? null
+                        : <><button class="secondary" onClick={() => add(r.place, "stop")}><Icon name="plus" />Add to route</button><button class="secondary" onClick={() => add(r.place, "watch")}><Icon name="eye" />Watch</button></>}
+                      <a class="textbtn" href={`https://www.google.com/search?q=${encodeURIComponent(`${r.place.name} snow report`)}`} target="_blank" rel="noopener"><Icon name="link" />Snow report</a>
+                    </div>
+                  </div>
+                ) : null}
               </li>
             );
           })}
         </ol>
-      ) : status.kind !== "loading" ? (
-        <ul class="board">
-          {tripPlaces.map(p => (
-            <li key={p.id}><div class="top"><span class="rk">·</span><span><span class="nm">{p.name}</span><br /><span class="rg">{p.region}</span></span><span /></div>
-              <a class="link" href={`https://www.google.com/search?q=${encodeURIComponent(`${p.name} snow report`)}`} target="_blank" rel="noopener"><Icon name="link" />Snow report</a></li>
-          ))}
-        </ul>
+      ) : !loading ? <div class="empty" style={{ marginTop: "12px" }}>No forecast yet. Tap Refresh once you have signal.</div> : null}
+      {scope === "na" && rows.length > 15 ? (
+        <div class="btnrow"><button class="secondary" onClick={() => setShowAll(!showAll)}>{showAll ? "Show top 15" : `Show all ${rows.length}`}</button></div>
       ) : null}
 
-      {na.length ? (
-        <>
-          <div class="section-hd"><h3>Top 10 in North America</h3><span class="small" style={{ margin: 0 }}>Next 72 hrs</span></div>
-          <ol class="rows" aria-label="Top 10 ski areas in North America by snow in the next 72 hours">
-            {na.slice(0, 10).map((r, i) => {
-              const there = inTrip(r.place);
-              return (
-                <li key={placeKey(r.place)}>
-                  <div class="row">
-                    <div>
-                      <span class="t">{i + 1}. {r.place.name}{there ? <span class="badge">{stopNo(r.place) ? `Stop ${stopNo(r.place)}` : "Watching"}</span> : null}</span><br />
-                      <span class="s"><b>{snow(r.stats.next72, units)} {U}</b> next 72 hrs{r.stats.last24 >= 1.27 ? ` · ${snow(r.stats.last24, units)} ${U} last 24 hrs` : ""} · {r.place.region}</span>
-                    </div>
-                    {there ? null : <button class="iconbtn" onClick={() => add(r.place, "watch")} aria-label={`Watch ${r.place.name}`}><Icon name="plus" /></button>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          {naStatus.kind === "offline" && naFc ? <p class="small">North America list saved {ago(naFc.fetchedAt)}.</p> : null}
-        </>
-      ) : naStatus.kind === "loading" ? <p class="status" role="status"><span><span class="spinner" /> Checking every ski area in North America…</span></p> : null}
+      <IntelCard />
 
-      <p class="scale">Snowfall comes from the Open-Meteo weather models at each mountain's mid-elevation. It's converted from precipitation with temperature-based snow ratios, so dry, cold snow isn't undercounted. Models still miss local effects, so check the resort's snow stake for what actually fell.</p>
+      <details class="about">
+        <summary>About these numbers</summary>
+        <p>Snow is the Open-Meteo weather model at each mountain's mid-elevation, converted from precipitation with temperature-based snow ratios. Every list on this screen uses the same numbers. Models miss local effects, so check the resort's snow stake for what actually fell. The forecaster report is written separately each morning from OpenSnow, OnTheSnow and others, so its amounts can differ.</p>
+      </details>
     </div>
   );
 }
 
-function BestCard({ r, units, label, detail, actions: acts, extra }: { r: Ranked<Place>; units: Units; label: string; detail: string; actions: preact.ComponentChildren; extra?: preact.ComponentChildren }) {
+function Controls({ scope, sort, setSort }: { scope: Scope; sort: Sort; setSort: (s: Sort) => void }) {
   return (
-    <div class="best">
-      <span class="lab">{label}</span>
-      <div class="row"><span class="name">{r.place.name}</span><span class="amt">{snow(r.stats.next72, units)}<small>{snowUnit(units)}</small></span></div>
-      <p>{detail}{r.stats.last24 >= 1.27 ? ` ${snow(r.stats.last24, units)} ${snowUnit(units)} fell in the last 24 hrs.` : ""}</p>
-      {extra}
-      {acts ? <div class="best-acts">{acts}</div> : null}
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Which places">
+        <button aria-pressed={scope === "na"} onClick={() => actions.setScope("na")}>North America</button>
+        <button aria-pressed={scope === "trip"} onClick={() => actions.setScope("trip")}>My trip</button>
+      </div>
+      <div class="seg small" role="group" aria-label="Rank by">
+        {(Object.keys(SORT_LABEL) as Sort[]).map(s => <button key={s} aria-pressed={sort === s} onClick={() => setSort(s)}>{s === "next72" ? "72 hrs" : "24 hrs"}</button>)}
+      </div>
     </div>
   );
-}
-
-function StatusLine({ status, fc, reload }: { status: ForecastStatus; fc: Forecast | null; reload: () => void }) {
-  const refresh = <button onClick={reload}><Icon name="reload" />Refresh</button>;
-  const why = (r: string) => (r === "limit" ? "The forecast service is busy." : r === "server" ? "The forecast service had a problem." : "You're offline.");
-  switch (status.kind) {
-    case "loading": return <p class="status" role="status"><span><span class="spinner" /> Loading forecast…</span></p>;
-    case "live": return <p class="status"><span>Updated {fc ? ago(fc.fetchedAt) : ""}</span>{refresh}</p>;
-    case "offline": return <p class="status warn" role="status"><span>{why(status.reason)} Showing the forecast saved {fc ? ago(fc.fetchedAt) : ""}.</span>{refresh}</p>;
-    case "none": return <p class="status warn" role="status"><span>{why(status.reason)} No forecast saved yet. Tap Refresh once you have signal, or check each resort's snow report.</span>{refresh}</p>;
-  }
 }
 
 function IntelCard() {
   const [intel, setIntel] = useState<Intel | null>(cachedIntel);
+  const [open, setOpen] = useState(false);
   useEffect(() => { fetchIntel().then(setIntel); }, []);
   if (!intel?.picks?.length) return null;
   const when = new Date(intel.updated);
   const old = Date.now() - +when > 3 * 86400000;
   return (
-    <section class="intel" aria-label="Daily powder report">
-      <div class="ih"><h3>Daily powder report</h3><span>{isNaN(+when) ? "" : when.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span></div>
-      {old ? <p class="small" style={{ marginTop: "4px" }}>This report is more than 3 days old.</p> : null}
-      {intel.headline ? <p class="hl">{intel.headline}</p> : null}
-      <ol>
-        {intel.picks.slice(0, 6).map((p, i) => (
-          <li key={i}><b>{p.place}</b>{p.region ? <> <span class="rg">{p.region}</span></> : null}<p>{p.why}</p>
-            {safeHttps(p.url) ? <a class="link" href={safeHttps(p.url)} target="_blank" rel="noopener"><Icon name="link" />{p.source || "Source"}</a> : null}</li>
-        ))}
-      </ol>
-      {intel.note ? <p class="small">{intel.note}</p> : null}
+    <section class="intel" aria-label="Forecaster report">
+      <button class="intel-hd" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span class="lab">Forecaster report · {isNaN(+when) ? "" : when.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}{old ? " · old" : ""}</span>
+        {intel.headline ? <span class="hl">{intel.headline}</span> : null}
+        <span class="textbtn">{open ? "Hide picks" : `${intel.picks.length} picks`}<Icon name={open ? "up" : "down"} /></span>
+      </button>
+      {open ? (
+        <ol>
+          {intel.picks.slice(0, 6).map((p, i) => (
+            <li key={i}><b>{p.place}</b>{p.region ? <span class="rg"> {p.region}</span> : null}<p>{p.why}</p>
+              {safeHttps(p.url) ? <a class="link" href={safeHttps(p.url)} target="_blank" rel="noopener"><Icon name="link" />{p.source || "Source"}</a> : null}</li>
+          ))}
+          {intel.note ? <li class="note">{intel.note}</li> : null}
+        </ol>
+      ) : null}
     </section>
   );
 }

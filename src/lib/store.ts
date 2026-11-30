@@ -4,12 +4,18 @@ import { storage } from "./storage";
 import type { ChecklistItem, Place, Stop, StopDetails, Trip, Units } from "./types";
 import { newId, slug } from "./ids";
 
-const K = { trips: "pv2.trips", active: "pv2.active", units: "pv2.units", migrated: "pv2.migrated" };
+const K = { trips: "pv2.trips", active: "pv2.active", units: "pv2.units", theme: "pv2.theme", scope: "pv2.scope", migrated: "pv2.migrated" };
+
+export type ThemePref = "system" | "light" | "dark";
+/** Which list the Powder tab ranks: every ski area in North America, or just this trip. */
+export type Scope = "na" | "trip";
 
 export interface State {
   trips: Trip[];
   activeId: string;
   units: Units;
+  theme: ThemePref;
+  scope: Scope;
 }
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -33,7 +39,9 @@ function load(): State {
   const activeId = storage.get<string>(K.active, trips[0].id);
   const legacyUnit = storage.get<string | null>("pv.unit", null);
   const units = storage.get<Units>(K.units, legacyUnit === "cm" ? "metric" : "imperial");
-  return { trips, activeId: trips.some(t => t.id === activeId) ? activeId : trips[0].id, units };
+  const theme = storage.get<ThemePref>(K.theme, "system");
+  const scope = storage.get<Scope>(K.scope, "na");
+  return { trips, activeId: trips.some(t => t.id === activeId) ? activeId : trips[0].id, units, theme, scope };
 }
 
 let state: State = load();
@@ -44,6 +52,8 @@ function commit(next: State) {
   storage.set(K.trips, state.trips);
   storage.set(K.active, state.activeId);
   storage.set(K.units, state.units);
+  storage.set(K.theme, state.theme);
+  storage.set(K.scope, state.scope);
   listeners.forEach(l => l());
 }
 
@@ -75,6 +85,8 @@ const idsOf = (t: Trip) => new Set([...t.stops.map(s => s.id), ...t.watch.map(w 
 
 export const actions = {
   setUnits(units: Units) { commit({ ...state, units }); },
+  setTheme(theme: ThemePref) { commit({ ...state, theme }); },
+  setScope(scope: Scope) { commit({ ...state, scope }); },
   setActive(id: string) { if (state.trips.some(t => t.id === id)) commit({ ...state, activeId: id }); },
 
   createTrip(name: string): string {

@@ -51,7 +51,8 @@ export function PrepView({ trip }: { trip: Trip }) {
         {canada ? <Cell icon="map" k="Road checks" v="DriveBC and 511 Alberta for closures and chain-ups." /> : null}
       </div>
 
-      <h3>Free water</h3>
+      <details class="more">
+      <summary>Finding free water<span class="count">5 tips</span></summary>
       <div class="grid">
         <Cell icon="drop" k="US truck stops" v="Most Pilot / Flying J RV lanes have potable water and a dump (about $10). Some shut the water off in winter. Use the potable tap, not the dump rinse." />
         <Cell icon="drop" k="Canadian gas stations" v="Some Husky and Petro-Canada stations have a free tap by the air hose. Most are off or frozen in winter. Ask inside." />
@@ -59,9 +60,12 @@ export function PrepView({ trip }: { trip: Trip }) {
         <Cell icon="link" k="Apps that map taps" v="iOverlander, AllStays, Sanidumps.com and the Pilot app (RV amenities by station)." />
         <Cell icon="drop" k="Carry jugs" v="Outdoor taps freeze. Two 5-gallon jugs let you fill indoors. Bring a short hose and an inline filter." />
       </div>
+      </details>
 
-      <h3>About neighborhoods</h3>
-      <p style={{ margin: 0 }}>Many ski towns ban sleeping on residential streets, and plows tow anything left there overnight. Rest areas, casinos, rec sites and the resort lots that allow it are the safer free bets.</p>
+      <details class="more">
+      <summary>Sleeping in town</summary>
+      <p style={{ margin: "8px 2px 0" }}>Many ski towns ban sleeping on residential streets, and plows tow anything left there overnight. Rest areas, casinos, rec sites and the resort lots that allow it are the safer free bets.</p>
+      </details>
       <p class="small">Checklist ticks save on this phone only. App version {__APP_VERSION__}.</p>
     </div>
   );
