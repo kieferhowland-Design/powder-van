@@ -111,12 +111,20 @@ function Range({ id, mirror }: { id: string; mirror: boolean }) {
   const front = ridge([[0, 290], [70, 230], [110, 252], [170, 196], [218, 238], [268, 210], [362, 266]], 330, 0.4);
   return (
     <g transform={`translate(0 30)${mirror ? " translate(362 0) scale(-1 1)" : ""}`}>
-      <path d="M0 214 L40 190 L92 200 L150 160 L186 176 L240 140 L300 164 L362 150 L362 330 L0 330Z" class="sky-far" />
-      <path d={back.body} fill={`url(#${id}h)`} />
+      <defs>
+        {/* Each range fades into a lighter haze toward its base, and shadows soften as they fall. */}
+        <linearGradient id={`${id}fa`} gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="300"><stop offset="0" style={{ stopColor: "var(--far)" }} /><stop offset="1" style={{ stopColor: "var(--haze)" }} /></linearGradient>
+        <linearGradient id={`${id}bk`} gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="300"><stop offset="0" style={{ stopColor: "var(--sky-back)" }} /><stop offset="1" style={{ stopColor: "var(--haze)" }} /></linearGradient>
+        <linearGradient id={`${id}fr`} gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="320"><stop offset="0" style={{ stopColor: "var(--sky-front)" }} /><stop offset="1" style={{ stopColor: "var(--front-haze)" }} /></linearGradient>
+        <linearGradient id={`${id}sd`} gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="320"><stop offset="0" style={{ stopColor: "var(--sky-shade)" }} /><stop offset="1" style={{ stopColor: "var(--shade-haze)" }} /></linearGradient>
+      </defs>
+      <path d="M0 214 L40 190 L92 200 L150 160 L186 176 L240 140 L300 164 L362 150 L362 330 L0 330Z" fill={`url(#${id}fa)`} opacity=".8" />
+      <path d={back.body} fill={`url(#${id}bk)`} />
       <path d={back.shade} fill={`url(#${id}b)`} />
       <path d={back.caps} class="sky-snow" /><path d={back.capShade} class="sky-snow-shade" />
-      <path d={front.body} class="sky-front" />
-      <path d={front.shade} class="sky-shade" />
+      <g filter={`url(#${id}m)`} class="sky-mist"><ellipse cx="90" cy="256" rx="90" ry="7" /><ellipse cx="270" cy="244" rx="100" ry="8" /></g>
+      <path d={front.body} fill={`url(#${id}fr)`} />
+      <path d={front.shade} fill={`url(#${id}sd)`} />
       <path d={front.caps} class="sky-snow" /><path d={front.capShade} class="sky-snow-shade" />
       <path d={trees(24, 140, 296, 13, 10)} class="sky-trees" />
       <path d="M0 330 L0 302 C 80 280, 160 284, 230 300 S 330 306, 362 294 L362 330Z" fill={`url(#${id}f)`} />
