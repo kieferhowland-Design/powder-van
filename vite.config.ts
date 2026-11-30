@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       filename: "sw.js", // same name as v1, so installed phones pick up the new worker
-      includeAssets: ["icons/icon-v5.svg", "icons/apple-touch-icon-v5.png"],
+      includeAssets: ["icons/icon-v6.svg", "icons/apple-touch-icon-v6.png"],
       manifest: {
         name: "Untracked",
         short_name: "Untracked",
@@ -24,9 +24,9 @@ export default defineConfig({
         background_color: "#eaf1f8",
         theme_color: "#eaf1f8",
         icons: [
-          { src: "icons/icon-192-v5.png", sizes: "192x192", type: "image/png" },
-          { src: "icons/icon-512-v5.png", sizes: "512x512", type: "image/png" },
-          { src: "icons/icon-512-v5.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "icons/icon-192-v6.png", sizes: "192x192", type: "image/png" },
+          { src: "icons/icon-512-v6.png", sizes: "512x512", type: "image/png" },
+          { src: "icons/icon-512-v6.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       workbox: {
