@@ -46,15 +46,23 @@ function snowcap(P: Pt, L: Pt, R: Pt, depth: number): { lit: string; shade: stri
 /** Ridge as alternating valley/peak points. Returns the body, shadow faces and snowcaps. */
 function ridge(pts: Pt[], base: number, capFrac: number) {
   const body = `M${pts.map(p => p.join(" ")).join(" L")} L${pts[pts.length - 1][0]} ${base} L${pts[0][0]} ${base}Z`;
-  const shade: string[] = [], caps: string[] = [], capShade: string[] = [];
+  const shade: string[] = [], lit: string[] = [], caps: string[] = [], capShade: string[] = [];
   for (let k = 1; k < pts.length - 1; k += 2) {
-    const [px, py] = pts[k], [rx, ry] = pts[k + 1];
-    // Light comes from the upper left, so the right-hand face is in shadow.
-    shade.push(`M${px} ${py} L${rx} ${ry} L${rx - (rx - px) * 0.35} ${base} L${px + (rx - px) * 0.12} ${base}Z`);
+    const [px, py] = pts[k], [lx, ly] = pts[k - 1], [rx, ry] = pts[k + 1];
+    const last = k + 1 === pts.length - 1;
+    // Light comes from the upper left: the right-hand face is in shadow (running to the card edge on
+    // the last peak, so no sliver is left), and a band down the left face catches the sun.
+    shade.push(last
+      ? `M${px} ${py} L${rx} ${ry} L${rx} ${base} L${px + (rx - px) * 0.12} ${base}Z`
+      : `M${px} ${py} L${rx} ${ry} L${rx - (rx - px) * 0.35} ${base} L${px + (rx - px) * 0.12} ${base}Z`);
+    // Sunlit left face: from the left ridge across to where the shadow begins, so each peak is two clean blocks.
+    // Its lower-left corner meets the previous peak's shadow exactly, so no sliver shows between them.
+    const joinX = k >= 3 ? lx - (lx - pts[k - 2][0]) * 0.35 : lx;
+    lit.push(`M${px} ${py} L${lx} ${ly} L${joinX} ${base} L${px + (rx - px) * 0.12} ${base}Z`);
     const c = snowcap(pts[k], pts[k - 1], pts[k + 1], capFrac);
     caps.push(c.lit); capShade.push(c.shade);
   }
-  return { body, shade: shade.join(" "), caps: caps.join(" "), capShade: capShade.join(" ") };
+  return { body, shade: shade.join(" "), lit: lit.join(" "), caps: caps.join(" "), capShade: capShade.join(" ") };
 }
 
 function trees(x0: number, x1: number, y: number, h: number, n: number) {
@@ -115,16 +123,15 @@ function Range({ id, mirror }: { id: string; mirror: boolean }) {
         {/* Each range fades into a lighter haze toward its base, and shadows soften as they fall. */}
         <linearGradient id={`${id}fa`} gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="300"><stop offset="0" style={{ stopColor: "var(--far)" }} /><stop offset="1" style={{ stopColor: "var(--haze)" }} /></linearGradient>
         <linearGradient id={`${id}bk`} gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="300"><stop offset="0" style={{ stopColor: "var(--sky-back)" }} /><stop offset="1" style={{ stopColor: "var(--haze)" }} /></linearGradient>
-        <linearGradient id={`${id}fr`} gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="320"><stop offset="0" style={{ stopColor: "var(--sky-front)" }} /><stop offset="1" style={{ stopColor: "var(--front-haze)" }} /></linearGradient>
-        <linearGradient id={`${id}sd`} gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="320"><stop offset="0" style={{ stopColor: "var(--sky-shade)" }} /><stop offset="1" style={{ stopColor: "var(--shade-haze)" }} /></linearGradient>
       </defs>
       <path d="M0 214 L40 190 L92 200 L150 160 L186 176 L240 140 L300 164 L362 150 L362 330 L0 330Z" fill={`url(#${id}fa)`} opacity=".8" />
       <path d={back.body} fill={`url(#${id}bk)`} />
       <path d={back.shade} fill={`url(#${id}b)`} />
       <path d={back.caps} class="sky-snow" /><path d={back.capShade} class="sky-snow-shade" />
-      <g filter={`url(#${id}m)`} class="sky-mist"><ellipse cx="90" cy="256" rx="90" ry="7" /><ellipse cx="270" cy="244" rx="100" ry="8" /></g>
-      <path d={front.body} fill={`url(#${id}fr)`} />
-      <path d={front.shade} fill={`url(#${id}sd)`} />
+      <g filter={`url(#${id}m)`} class="sky-mist"><ellipse cx="90" cy="256" rx="90" ry="7" /></g>
+      <path d={front.body} class="sky-front" />
+      <path d={front.lit} class="sky-lit" />
+      <path d={front.shade} class="sky-shade" />
       <path d={front.caps} class="sky-snow" /><path d={front.capShade} class="sky-snow-shade" />
       <path d={trees(24, 140, 296, 13, 10)} class="sky-trees" />
       <path d="M0 330 L0 302 C 80 280, 160 284, 230 300 S 330 306, 362 294 L362 330Z" fill={`url(#${id}f)`} />
