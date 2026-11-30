@@ -45,18 +45,25 @@ export function Band({ num, region, seed, tall, children }: { num?: number; regi
     <div class={`band${tall ? " tall" : ""}`}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--sky1)" }} /><stop offset="1" style={{ stopColor: "var(--sky2)" }} /></linearGradient>
+          <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--h-sky1)" }} /><stop offset="1" style={{ stopColor: "var(--h-sky2)" }} /></linearGradient>
           <clipPath id={`${id}c`}><path d={toPath(mid)} /></clipPath>
         </defs>
         <rect width={W} height={H} fill={`url(#${id}s)`} />
-        <g class="stars">{stars.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}</g>
-        <circle cx={orbX} cy={orbY} r={H * 0.07} class="orb" />
-        <path d={toPath(far)} style={{ fill: "var(--ridge1)" }} />
-        <path d={toPath(mid)} style={{ fill: "var(--ridge2)" }} />
-        <rect x="0" y="0" width={W} height={capLine} clip-path={`url(#${id}c)`} style={{ fill: "var(--snowcap)" }} />
-        <path d={slope} style={{ fill: "var(--ridge3)" }} />
-        <path d={trees} style={{ fill: "var(--tree)" }} />
-        <path d={track} class="track" />
+        <g class="h-stars">{stars.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}</g>
+        <circle cx={orbX} cy={orbY} r={H * 0.07} class="h-orb" />
+        <path d={toPath(far)} class="h-range" />
+        <path d={toPath(mid)} class="h-rock" />
+        <rect x="0" y="0" width={W} height={capLine} clip-path={`url(#${id}c)`} class="h-face" />
+        {/* a rock buttress on the right, like the cliff on the home scene */}
+        <g transform={`translate(0 ${H - 160}) scale(1 ${0.92 + rnd(8) * 0.16})`} style={{ transformOrigin: `400px ${H}px` }}>
+          <path d="M400 18 L376 28 L364 54 L370 76 L354 98 L362 116 L350 132 L346 160 L400 160Z" class="h-rock" />
+          <path d="M376 28 L364 54 L370 76 L354 98 L362 116 L368 104 L376 80 L372 56 L382 30Z" class="h-rock-lit" />
+          <path d="M368 64 l14 -3 M360 106 l16 -2 M380 130 l14 -4" class="h-strata" />
+          <path d="M364 54 L376 50 L378 56 L368 58Z M354 98 L366 95 L368 100 L358 102Z" class="h-ledge" />
+        </g>
+        <path d={slope} class="h-face" />
+        <path d={trees} class="h-tree" />
+        <path d={track} class="h-track" />
       </svg>
       <div class="snowfall" aria-hidden="true" />
       {num ? <span class="num">{num}</span> : null}

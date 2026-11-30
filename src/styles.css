@@ -377,9 +377,9 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .list-hd{margin:20px 2px 0;font:700 18px/1.1 var(--display);color:var(--ink)}
 
 /* ---------- v2.6: home scene, alignment, Watching ---------- */
-:root{--h-sky1:#0b2f73;--h-sky2:#2f6fcf;--h-range:#f3f7fb;--h-range-shade:#c9d9ea;--h-face:#ffffff;--h-face-shade:#d8e5f2;--h-rock:#5b4a3e;--h-rock-lit:#8a7564;--h-strata:#3e3129;--h-tree:#1f2e25;--h-orb:#fff6d6;--h-orb-op:0;--h-stars:0;--h-plume:rgba(255,255,255,.55)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--h-sky1:#000000;--h-sky2:#1a1a1f;--h-range:#8d8d96;--h-range-shade:#6a6a73;--h-face:#c9c9d0;--h-face-shade:#9e9ea7;--h-rock:#2f2f35;--h-rock-lit:#48484f;--h-strata:#1c1c20;--h-tree:#0b0b0d;--h-orb:#e9e9ef;--h-orb-op:.95;--h-stars:1;--h-plume:rgba(230,230,236,.35)}}
-:root[data-theme="dark"]{--h-sky1:#000000;--h-sky2:#1a1a1f;--h-range:#8d8d96;--h-range-shade:#6a6a73;--h-face:#c9c9d0;--h-face-shade:#9e9ea7;--h-rock:#2f2f35;--h-rock-lit:#48484f;--h-strata:#1c1c20;--h-tree:#0b0b0d;--h-orb:#e9e9ef;--h-orb-op:.95;--h-stars:1;--h-plume:rgba(230,230,236,.35)}
+:root{--h-sky1:#0b2f73;--h-sky2:#2f6fcf;--h-range:#f3f7fb;--h-range-shade:#c9d9ea;--h-face:#ffffff;--h-face-shade:#d8e5f2;--h-rock:#5b4a3e;--h-rock-lit:#8a7564;--h-strata:#3e3129;--h-tree:#1f2e25;--h-orb:#fff6d6;--h-orb-op:0;--h-stars:0;--h-plume:rgba(255,255,255,.6);--h-under:#2e241e;--h-skier:#101a26;--h-pole:#dfe6ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--h-sky1:#000000;--h-sky2:#1a1a1f;--h-range:#8d8d96;--h-range-shade:#6a6a73;--h-face:#c9c9d0;--h-face-shade:#9e9ea7;--h-rock:#2f2f35;--h-rock-lit:#48484f;--h-strata:#1c1c20;--h-tree:#0b0b0d;--h-orb:#e9e9ef;--h-orb-op:.95;--h-stars:1;--h-plume:rgba(230,230,236,.35);--h-under:#141417;--h-skier:#d4d4da;--h-pole:#8d8d96}}
+:root[data-theme="dark"]{--h-sky1:#000000;--h-sky2:#1a1a1f;--h-range:#8d8d96;--h-range-shade:#6a6a73;--h-face:#c9c9d0;--h-face-shade:#9e9ea7;--h-rock:#2f2f35;--h-rock-lit:#48484f;--h-strata:#1c1c20;--h-tree:#0b0b0d;--h-orb:#e9e9ef;--h-orb-op:.95;--h-stars:1;--h-plume:rgba(230,230,236,.35);--h-under:#141417;--h-skier:#d4d4da;--h-pole:#8d8d96}
 .hero{position:relative;height:320px;overflow:hidden;background:var(--h-sky1)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero-text{position:absolute;left:0;right:0;top:0;padding:28px max(20px,env(safe-area-inset-left,0px)) 0;display:grid;gap:4px;color:#fff;max-width:72%}
@@ -408,3 +408,17 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .list-hd-row .list-hd{margin:0 2px}
 .pr .rk svg{width:18px;height:18px;color:var(--soft);display:block;margin:0 auto}
 .report-hl{margin:6px 0 2px;font-weight:600;font-size:15px;line-height:1.4}
+
+/* ---------- v2.7: bigger cliff, skier ---------- */
+.h-under{fill:var(--h-under)}
+.h-cornice{fill:var(--h-face)}
+.h-skis{fill:none;stroke:var(--h-skier);stroke-width:2.6;stroke-linecap:round}
+.h-legs{fill:none;stroke:var(--h-skier);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.h-jacket{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round}
+.h-arms{fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round}
+.h-poles{fill:none;stroke:var(--h-pole);stroke-width:1.4;stroke-linecap:round}
+.h-helmet{fill:var(--h-skier)}
+.band{background:var(--h-sky1)}
+.band .num{color:#fff}
+.band .snowfall{--flake:rgba(255,255,255,.75)}
+.band .num{text-shadow:0 2px 14px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5)}
