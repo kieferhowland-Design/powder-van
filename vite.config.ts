@@ -33,8 +33,13 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        navigateFallback: "index.html",
+        // Pages load from the network first (so a new version, and its icons, show up as soon as there's
+        // signal) and fall back to the saved copy offline. Only scripts, styles and images are precached.
+        globPatterns: ["**/*.{js,css,svg,png,webmanifest}"],
+        navigateFallback: null,
         runtimeCaching: [
+          { urlPattern: ({ request }) => request.mode === "navigate", handler: "NetworkFirst",
+            options: { cacheName: "pages", networkTimeoutSeconds: 4 } },
           { urlPattern: ({ url }) => url.hostname === "api.open-meteo.com", handler: "NetworkFirst",
             options: { cacheName: "forecast", networkTimeoutSeconds: 8, expiration: { maxEntries: 20, maxAgeSeconds: 7 * 86400 } } },
           { urlPattern: ({ url }) => url.pathname.endsWith("/intel.json"), handler: "NetworkFirst",
