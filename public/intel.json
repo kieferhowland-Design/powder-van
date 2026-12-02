@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-01T12:50:00Z",
-  "headline": "Alta is today's storm pick, and Jackson Hole leads your route.",
+  "updated": "2026-12-02T12:50:00Z",
+  "headline": "Jackson Hole has 27 in reported, the best on your route.",
   "picks": [
-    {
-      "place": "Alta",
-      "region": "Utah · forecast only",
-      "why": "Tuesday is Utah's main storm: up to 11 in at Alta today, 5–18 in for the week with smaller rounds Friday to Sunday. The models disagree, so the total is a wide range.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
-    },
-    {
-      "place": "Brundage",
-      "region": "Idaho",
-      "why": "Monday's storm brought a 3–9 in powder day, 5–13 in on the week, and Tuesday is the day to ski it.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
-    },
-    {
-      "place": "Mt. Baker",
-      "region": "Washington",
-      "why": "7–9 in from Monday through Wednesday, the most in the Northwest, with Wednesday its best day. Dense snow that helps build the base, though Baker is still waiting to open.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-pacific-northwest-storm-favors-mt-baker-with-fresh-snow-at-whistler"
-    },
     {
       "place": "Jackson Hole",
       "region": "Wyoming · on your route",
-      "why": "2–4 in Monday and 6–13 in for the week, the best on your route.",
+      "why": "27 in reported over the five days to Tuesday morning, the deepest in North America, and light snow most days ahead for 5–7 in more this week.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45304"
+    },
+    {
+      "place": "Big Sky",
+      "region": "Montana · on your route",
+      "why": "18 in reported over the same five days, with up to 3 in more this week.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45304"
+    },
+    {
+      "place": "Alta",
+      "region": "Utah · forecast only",
+      "why": "The week's storm lands Friday and Saturday: 3–7 in Friday and up to 7 more Saturday, 4–17 in on the week. Saturday is the day.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
-      "place": "Lake Louise",
-      "region": "Alberta · on your route",
-      "why": "Light snow Monday, up to 10 cm (about 4 in), then weak disturbances the rest of the week.",
-      "source": "OpenSnow",
-      "url": "https://opensnow.com/dailysnow/canadian-rockies"
+      "place": "Telluride",
+      "region": "Colorado",
+      "why": "The surest bet in the Southwest storm: 3–8 in Wednesday and 9–12 on the week, with Thursday the day to ski.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Revelstoke",
+      "region": "British Columbia · on your route",
+      "why": "12–16 cm (5–6 in) from Monday through Wednesday, the most in BC, with a possible top-up Thursday before Saturday's opening day.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-adds-around-15-cm-at-revelstoke/"
     }
   ],
-  "note": "BC stops (RED, Sun Peaks, Silver Star, Revelstoke, Panorama) get two storms Monday to Thursday with snow on mid and upper slopes; Big Sky just 1–2 in, Sunshine light, Steamboat up to 3 in, mostly Thursday and Sunday."
+  "note": "RED 9–12 cm and Sunshine 8–10 cm through Wednesday, Lake Louise 3–4 cm; Steamboat 3–5 in this weekend. No current numbers for Sun Peaks, Silver Star or Panorama."
 }
