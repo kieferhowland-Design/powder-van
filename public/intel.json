@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-03T12:50:00Z",
-  "headline": "Alta gets the weekend storm; Jackson Hole leads your route.",
+  "updated": "2026-12-04T12:50:00Z",
+  "headline": "Alta's storm is here, ski Saturday; Jackson Hole leads your route.",
   "picks": [
     {
       "place": "Alta",
       "region": "Utah · forecast only",
-      "why": "A cold storm Friday into Saturday: 4–8 in Friday and about 3 more Saturday per OnTheSnow, while SnowBrains has 18–27 in through Sunday. Saturday morning is the best bet.",
+      "why": "The storm is underway, heaviest Friday morning: SnowBrains has 18–23 in through Sunday (OnTheSnow is lower, 6–13 on the week). Saturday is the best day, with highs in the teens keeping it soft.",
       "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-2-feet-this-weekend/"
+      "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-20-inches-by-sunday/"
     },
     {
-      "place": "Solitude",
+      "place": "Brighton and Solitude",
       "region": "Utah",
-      "why": "About 7 in Friday and 10–12 on the week, with Friday a powder day and Saturday the day to ski it.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "why": "16–21 in at Brighton and 15–19 at Solitude through Sunday, with Saturday the day.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-20-inches-by-sunday/"
     },
     {
-      "place": "Aspen Snowmass",
+      "place": "Breckenridge",
       "region": "Colorado",
-      "why": "3–6 in Wednesday and 7–12 on the week, so Thursday is the day.",
+      "why": "2–4 in Thursday and up to 8 more Saturday, 4–11 on the week; Colorado's main snow is Friday night into Saturday night.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
       "place": "Jackson Hole",
       "region": "Wyoming · on your route",
-      "why": "Light snow Wednesday, Friday and Saturday for 5–7 in on the week, on top of last week's 27 in.",
+      "why": "1–6 in Friday and 4–7 on the week, the most on your route.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
-      "place": "Big Sky",
-      "region": "Montana · on your route",
-      "why": "2–4 in this week.",
+      "place": "Steamboat",
+      "region": "Colorado · forecast only",
+      "why": "1–5 in Saturday and 5–8 on the week, with Sunday the day to ski.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     }
   ],
-  "note": "Revelstoke may get a Thursday top-up before Saturday's opening, then a dry BC weekend; RED opens Dec 12. Steamboat 1–3 in. No fresh numbers for the other Canadian stops."
+  "note": "Big Sky 2–5 in and cold. The Canadian Rockies get flurries, then a dry weekend before an active week; Revelstoke opens Saturday."
 }
