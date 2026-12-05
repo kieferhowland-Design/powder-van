@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-04T12:50:00Z",
-  "headline": "Alta's storm is here, ski Saturday; Jackson Hole leads your route.",
+  "updated": "2026-12-05T12:50:00Z",
+  "headline": "Ski Alta today; Sun Peaks and Jackson lead your route.",
   "picks": [
     {
       "place": "Alta",
       "region": "Utah · forecast only",
-      "why": "The storm is underway, heaviest Friday morning: SnowBrains has 18–23 in through Sunday (OnTheSnow is lower, 6–13 on the week). Saturday is the best day, with highs in the teens keeping it soft.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-20-inches-by-sunday/"
-    },
-    {
-      "place": "Brighton and Solitude",
-      "region": "Utah",
-      "why": "16–21 in at Brighton and 15–19 at Solitude through Sunday, with Saturday the day.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-20-inches-by-sunday/"
-    },
-    {
-      "place": "Breckenridge",
-      "region": "Colorado",
-      "why": "2–4 in Thursday and up to 8 more Saturday, 4–11 on the week; Colorado's main snow is Friday night into Saturday night.",
+      "why": "Saturday is the day: the storm adds 3–6 in today for 6–11 in on the week per OnTheSnow, and SnowBrains has up to 18–23 in through Sunday. Highs near 20 keep it soft.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Solitude",
+      "region": "Utah",
+      "why": "8–10 in from Friday and Saturday's storm, with Saturday the day to ski it.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Sun Peaks",
+      "region": "British Columbia · on your route",
+      "why": "15 in reported over the five days to Thursday morning, with a colder BC storm bringing 8–16 in to favored areas Monday and Tuesday.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45357"
     },
     {
       "place": "Jackson Hole",
       "region": "Wyoming · on your route",
-      "why": "1–6 in Friday and 4–7 on the week, the most on your route.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "why": "15 in reported over the five days to Thursday, then 1–4 in Saturday and 4–8 on the week.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45357"
     },
     {
-      "place": "Steamboat",
-      "region": "Colorado · forecast only",
-      "why": "1–5 in Saturday and 5–8 on the week, with Sunday the day to ski.",
+      "place": "Mt. Baker",
+      "region": "Washington",
+      "why": "The big Pacific storm arrives Tuesday: 5–21 in Tuesday and an uncertain 22 in to nearly 5 ft on the week, with Wednesday the day.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     }
   ],
-  "note": "Big Sky 2–5 in and cold. The Canadian Rockies get flurries, then a dry weekend before an active week; Revelstoke opens Saturday."
+  "note": "Revelstoke opens today, and Thursday is its day as the storm arrives; Big Sky 1–4 in, Steamboat 2–7 in. BC and Alberta look favored for heavy snow Dec 9–13."
 }
