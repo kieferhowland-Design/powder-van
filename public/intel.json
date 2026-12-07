@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-06T12:50:00Z",
-  "headline": "Alta reported 11 in; Revelstoke's storm leads your route this week.",
+  "updated": "2026-12-07T12:50:00Z",
+  "headline": "The storm shifts north: Revelstoke leads your route with up to 51 cm.",
   "picks": [
-    {
-      "place": "Alta",
-      "region": "Utah · forecast only",
-      "why": "Reported 11 in in its Saturday report and 15 in over five days, with a 49 in base. Sunday stays cold and soft before a dry week.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/utah/alta-ski-area/skireport"
-    },
     {
       "place": "Revelstoke",
       "region": "British Columbia · on your route",
-      "why": "A three-day Pacific storm brings 9–19 in Tuesday through Thursday, and Friday is the day to ski it.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "why": "33–51 cm (13–20 in) from Monday night into Saturday morning, and Friday is the day. Opening was postponed from Dec 5 for more upper-mountain coverage, so check before you drive.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-to-bring-up-to-51-cm-to-revelstoke/"
     },
     {
       "place": "Mt. Baker",
       "region": "Washington",
-      "why": "An uncertain 18–43 in Monday through Thursday, with powder days Tuesday and Thursday and Friday the best day; rain mixes in low.",
+      "why": "An uncertain 21–46 in this week, with powder days Tuesday through Thursday and Wednesday the day. It's wet and windy, with rain mixing in low.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
       "place": "Lake Louise",
       "region": "Alberta · on your route",
-      "why": "5–10 in this week, with Wednesday the day.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "why": "21–33 cm (8–13 in) Monday to Saturday, with lighter snow to the base and Friday morning the best bet at about -10°C.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-to-bring-up-to-51-cm-to-revelstoke/"
     },
     {
-      "place": "Jackson Hole",
-      "region": "Wyoming · on your route",
-      "why": "3–9 in on the week: about 2 in Saturday and 1–6 Friday, which could be windy.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "place": "Sunshine Village",
+      "region": "Alberta · on your route",
+      "why": "20–32 cm (8–13 in) by Saturday, with more of it shifting into Friday, the day to ski.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-to-bring-up-to-51-cm-to-revelstoke/"
+    },
+    {
+      "place": "Alta",
+      "region": "Utah · forecast only",
+      "why": "Last week's storm left 27 in at Snowbird and 30 in at Brighton over five days. Alta stays cold and dry until up to 5 in Friday and Saturday.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45430"
     }
   ],
-  "note": "Big Sky 4–5 in, Sunshine 2–6 in, Steamboat 2–6 in. No current numbers for RED, Sun Peaks, Silver Star or Panorama; the Pacific storm should reach interior BC Tuesday to Thursday."
+  "note": "RED 14–22 cm with rain low Thursday, aiming to open Saturday; Jackson Hole 2–11 in, Big Sky 2–6 in, Steamboat 2–8 in. No current numbers for Sun Peaks, Silver Star or Panorama."
 }
