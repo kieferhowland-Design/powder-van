@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-08T12:50:00Z",
-  "headline": "Mt. Baker's powder day today; Revelstoke leads your route.",
+  "updated": "2026-12-09T12:50:00Z",
+  "headline": "Whistler gets the deepest snow; Sunshine leads your route Friday.",
   "picks": [
     {
-      "place": "Mt. Baker",
-      "region": "Washington",
-      "why": "A powder day Tuesday with 2–11 in, and an uncertain 21–42 in on the week; Wednesday is the day. It runs mild, so rain mixes in low, and Tuesday's wind may hold upper lifts.",
+      "place": "Whistler Blackcomb",
+      "region": "British Columbia",
+      "why": "An uncertain 17–39 in this week, with 2–22 in Thursday for a powder day and Friday the cold, quiet day to ski it. Rain mixes in low through Thursday.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
-      "place": "Revelstoke",
-      "region": "British Columbia · on your route",
-      "why": "SnowBrains has 34–55 cm (13–22 in) in waves Tuesday through Friday, OnTheSnow a lower 10–14 in, best Wednesday. Opening is still on hold, so check before you go.",
+      "place": "Sunshine Village",
+      "region": "Alberta · on your route",
+      "why": "14–21 cm (6–8 in) Thursday into Saturday, now the most in the BC/Alberta forecast. Friday morning is the best bet as temperatures fall toward -10°C.",
       "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-the-week-ahead-in-western-north-america-brings-the-most-snow-to-british-columbia-and-the-cascades/"
-    },
-    {
-      "place": "Jackson Hole",
-      "region": "Wyoming · on your route",
-      "why": "8–13 in by Saturday morning, most of it after a cold front Friday, so Saturday morning brings the lightest snow. Watch for gusty Wednesday and Friday.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-northern-rockies-mt-wy-id-storms-bring-schweitzer-and-the-tetons-up-to-13-in/"
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-reload-brings-up-to-21-cm-to-banff-sunshine/"
     },
     {
       "place": "Lake Louise",
       "region": "Alberta · on your route",
-      "why": "21–33 cm (8–13 in) through Saturday per SnowBrains (OnTheSnow: 4–8 in), cold and light, with Friday morning the best bet.",
+      "why": "13–19 cm (5–7 in) Thursday into Saturday, light and cold, with Friday morning the best bet.",
       "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-to-bring-up-to-51-cm-to-revelstoke/"
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-reload-brings-up-to-21-cm-to-banff-sunshine/"
     },
     {
-      "place": "Big Sky",
-      "region": "Montana · on your route",
-      "why": "4–6 in by Saturday, with gusts around 40 mph that could strip exposed ridges.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-northern-rockies-mt-wy-id-storms-bring-schweitzer-and-the-tetons-up-to-13-in/"
+      "place": "Jackson Hole",
+      "region": "Wyoming · on your route",
+      "why": "5–14 in this week, spread from Wednesday on, with strong gusts possible Friday.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Alta",
+      "region": "Utah · forecast only",
+      "why": "24 in reported over the five days to Dec 8. Dry until Friday, then 1–6 in into next week and frigid Saturday.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/usandcanada/post/45481"
     }
   ],
-  "note": "Sunshine 20–32 cm, RED 14–22 cm (aiming to open Saturday); Alta 1–5 in Fri–Sat then frigid; Steamboat light. No numbers for Sun Peaks, Silver Star or Panorama."
+  "note": "Revelstoke 11–16 cm, opening still postponed; RED 7–11 cm, aiming to open Saturday; Big Sky an uncertain 3–12 in; Steamboat 6–16 in possible in the coming storm train. Mt. Baker gets the most (27–41 in) but its report lists it closed until Dec 18."
 }
