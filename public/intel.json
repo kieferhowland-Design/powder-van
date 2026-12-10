@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-09T12:50:00Z",
-  "headline": "Whistler gets the deepest snow; Sunshine leads your route Friday.",
+  "updated": "2026-12-10T12:50:00Z",
+  "headline": "Whistler's powder day is today; Jackson Hole leads your route Saturday.",
   "picks": [
     {
       "place": "Whistler Blackcomb",
       "region": "British Columbia",
-      "why": "An uncertain 17–39 in this week, with 2–22 in Thursday for a powder day and Friday the cold, quiet day to ski it. Rain mixes in low through Thursday.",
+      "why": "6–15 in Thursday for a powder day and 13–30 in on the week, with up to 40 in up top by Saturday per SnowBrains. Friday is the day, cold and quiet with highs near 20.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
-      "place": "Sunshine Village",
-      "region": "Alberta · on your route",
-      "why": "14–21 cm (6–8 in) Thursday into Saturday, now the most in the BC/Alberta forecast. Friday morning is the best bet as temperatures fall toward -10°C.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-reload-brings-up-to-21-cm-to-banff-sunshine/"
-    },
-    {
-      "place": "Lake Louise",
-      "region": "Alberta · on your route",
-      "why": "13–19 cm (5–7 in) Thursday into Saturday, light and cold, with Friday morning the best bet.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-reload-brings-up-to-21-cm-to-banff-sunshine/"
+      "place": "Mt. Hood Meadows",
+      "region": "Oregon",
+      "why": "Powder days Thursday (2–10 in) and Friday (1–13 in), an uncertain 4–31 in on the week, and Saturday is the calm day to ski it.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
       "place": "Jackson Hole",
       "region": "Wyoming · on your route",
-      "why": "5–14 in this week, spread from Wednesday on, with strong gusts possible Friday.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+      "why": "A cold front brings most of 6–9 in Friday afternoon and evening, so Saturday morning has the lightest snow. Gusts near 45 mph early Friday could scour exposed slopes.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-grand-targhee-could-see-up-to-10-in-by-saturday-in-the-northern-rockies-mt-wy-id/"
     },
     {
-      "place": "Alta",
-      "region": "Utah · forecast only",
-      "why": "24 in reported over the five days to Dec 8. Dry until Friday, then 1–6 in into next week and frigid Saturday.",
-      "source": "OpenSnow",
-      "url": "https://opensnow.com/dailysnow/usandcanada/post/45481"
+      "place": "Sunshine Village",
+      "region": "Alberta · on your route",
+      "why": "14–21 cm (6–8 in) Thursday into Saturday per SnowBrains (OnTheSnow: 4–7 in), with Friday morning the best bet before a bitter-cold weekend.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-reload-brings-up-to-21-cm-to-banff-sunshine/"
+    },
+    {
+      "place": "Steamboat",
+      "region": "Colorado · forecast only",
+      "why": "About a foot this week, among the most in the Rockies.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     }
   ],
-  "note": "Revelstoke 11–16 cm, opening still postponed; RED 7–11 cm, aiming to open Saturday; Big Sky an uncertain 3–12 in; Steamboat 6–16 in possible in the coming storm train. Mt. Baker gets the most (27–41 in) but its report lists it closed until Dec 18."
+  "note": "Big Sky 3–9 in with strong wind then highs near 5; Lake Louise 13–19 cm; Revelstoke 11–16 cm, opening still postponed; RED aiming to open Saturday; Alta 4–11 in Fri–Mon."
 }
