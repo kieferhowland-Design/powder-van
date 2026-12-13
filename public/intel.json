@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-12T12:50:00Z",
-  "headline": "Mt. Hood Meadows and Brundage today; Jackson Hole leads your route.",
+  "updated": "2026-12-13T12:50:00Z",
+  "headline": "Stevens Pass powder today; Revelstoke's upper mountain leads your route Tuesday.",
   "picks": [
     {
-      "place": "Mt. Hood Meadows",
-      "region": "Oregon",
-      "why": "Over 12 in on telemetry Friday morning in the southern Cascades into Oregon, and Saturday is the calm day to ski it.",
-      "source": "OpenSnow",
-      "url": "https://opensnow.com/dailysnow/chase/post/45546"
-    },
-    {
-      "place": "Brundage",
-      "region": "Idaho",
-      "why": "Leads the Rockies with 9–14 in this week, 3–6 Friday and 2–5 Sunday, and Saturday is the day.",
+      "place": "Stevens Pass",
+      "region": "Washington",
+      "why": "4–9 in Sunday for a powder day, then rain Monday and 1–8 in Tuesday; 11–24 in on the week. Check it's open first.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
+      "place": "Revelstoke",
+      "region": "British Columbia · on your route",
+      "why": "12–17 cm (5–7 in) through Wednesday, with 7–10 cm up top Monday night. Ski the upper mountain Tuesday; rain may reach the lowest runs.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-two-waves-favor-bc-through-tuesday-in-bc-alberta/"
+    },
+    {
+      "place": "RED Mountain",
+      "region": "British Columbia · on your route",
+      "why": "9–13 cm (4–5 in) through Wednesday, most of it Monday night, for 6–9 cm by Tuesday morning.",
+      "source": "SnowBrains",
+      "url": "https://snowbrains.com/snowbrains-forecast-two-waves-favor-bc-through-tuesday-in-bc-alberta/"
+    },
+    {
       "place": "Jackson Hole",
       "region": "Wyoming · on your route",
-      "why": "17 in reported over the five days to Thursday, and 6–16 in more this week, a little every day through Tuesday with up to 7 Monday. Saturday is frigid.",
+      "why": "6–16 in this week, a little every day through Tuesday with up to 7 in Monday.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
       "place": "Steamboat",
       "region": "Colorado · forecast only",
-      "why": "6–14 in this week, the most in Colorado, an inch or three at a time; Sunday is bitter, with highs near zero nearby.",
-      "source": "OnTheSnow",
-      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
-    },
-    {
-      "place": "Big Sky",
-      "region": "Montana · on your route",
-      "why": "5–10 in this week with gusts in the 50s Friday, then a high near 5 Saturday.",
+      "why": "6–14 in this week, the most in Colorado, but Sunday is bitter with highs near zero nearby.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     }
   ],
-  "note": "Revelstoke was set to open Friday after 20 in and adds 4–9 in this week; Lake Louise 1–6 in and Sunshine up to 5 in, with highs near 5–10 Saturday; Alta 3–9 in; RED aiming to open today. No numbers for Sun Peaks, Silver Star or Panorama."
+  "note": "Lake Louise 5–7 cm and Sunshine 3–5 cm through Tuesday night, then a bigger Rockies storm late week; Big Sky 5–10 in; Alta 3–9 in, most Monday. No numbers for Sun Peaks, Silver Star or Panorama."
 }
