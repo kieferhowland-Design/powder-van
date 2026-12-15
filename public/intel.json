@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-14T12:50:00Z",
-  "headline": "Lake Louise got 30 in; Tetons reload today on your route.",
+  "updated": "2026-12-15T12:50:00Z",
+  "headline": "Mt. Baker's Friday storm leads; Revelstoke tops your route.",
   "picks": [
     {
-      "place": "Lake Louise",
-      "region": "Alberta · on your route",
-      "why": "30 in reported over the five days to Sunday, among the deepest in North America. Another 3–5 in this week, mostly Friday.",
-      "source": "OpenSnow",
-      "url": "https://opensnow.com/dailysnow/usandcanada/post/45602"
-    },
-    {
-      "place": "Jackson Hole",
-      "region": "Wyoming · on your route",
-      "why": "4–5 in of light snow by Monday morning, then a windy Tuesday storm for 9–13 in through Wednesday. Ski Monday morning before the wind.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-northern-rockies-mt-wy-id-get-monday-powder-and-a-windy-tuesday-storm/"
-    },
-    {
-      "place": "Revelstoke",
-      "region": "British Columbia · on your route",
-      "why": "23 in reported over five days, plus 6–12 in this week, mostly Tuesday and Friday. Ski the upper mountain Tuesday.",
-      "source": "OpenSnow",
-      "url": "https://opensnow.com/dailysnow/usandcanada/post/45602"
-    },
-    {
-      "place": "Stevens Pass",
+      "place": "Mt. Baker",
       "region": "Washington",
-      "why": "31 in reported over five days, the most in North America, and an uncertain 26–52 in more this week; Friday's storm makes Saturday the day.",
+      "why": "5–16 in Friday for a powder day and an uncertain 20–51 in on the week; Saturday is the day. Check it's open first.",
       "source": "OnTheSnow",
       "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     },
     {
-      "place": "Big Sky",
-      "region": "Montana · on your route",
-      "why": "8–10 in Sunday through Wednesday, with Monday morning the light-snow window.",
-      "source": "SnowBrains",
-      "url": "https://snowbrains.com/snowbrains-forecast-northern-rockies-mt-wy-id-get-monday-powder-and-a-windy-tuesday-storm/"
+      "place": "Revelstoke",
+      "region": "British Columbia · on your route",
+      "why": "8–16 in this week, mostly Tuesday and Friday through Sunday, on top of 23 in reported last week.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Brundage",
+      "region": "Idaho",
+      "why": "Leads the Rockies with 10–21 in, including 3–7 Saturday and 2–7 Sunday, though a little rain may mix in.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
+    },
+    {
+      "place": "Jackson Hole",
+      "region": "Wyoming · on your route",
+      "why": "6–9 in storm totals over the weekend, 4–10 in more of low-density powder through Monday, and an uncertain 4–16 in this week, best Sunday.",
+      "source": "OpenSnow",
+      "url": "https://opensnow.com/dailysnow/jacksonhole/post/45593"
+    },
+    {
+      "place": "Lake Louise",
+      "region": "Alberta · on your route",
+      "why": "An uncertain 3–12 in this week in cold snow, after 30 in reported last week.",
+      "source": "OnTheSnow",
+      "url": "https://www.onthesnow.com/news/snow-before-you-go/"
     }
   ],
-  "note": "Steamboat 21 in reported and 4–10 in more; Alta 17 in reported, 2–4 in more; RED 9–13 cm through Wednesday; Sunshine 1–4 in. No numbers for Sun Peaks, Silver Star or Panorama."
+  "note": "Sunshine 2–11 in; Big Sky up to 10 in; Steamboat 4–10 in; Alta only 1–4 in and warming. No numbers for RED, Sun Peaks, Silver Star or Panorama this week."
 }
