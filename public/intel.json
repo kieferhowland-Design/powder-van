@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16",
-  "headline": "Northern Rockies stay deep: 10–20 more inches by Sunday",
+  "updated": "2026-12-17T12:34:07Z",
+  "headline": "Mt. Baker gets pounded; Jackson Hole is the route's best bet",
   "picks": [
-    {"place": "Jackson Hole", "region": "Wyoming", "why": "Grand Targhee next door logged 31\" in five days to Dec 15. Northern Rockies are forecast for another 10–20\" Wednesday through Sunday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
-    {"place": "Big Sky", "region": "Montana", "why": "23\" in five days to Dec 15, with frequent storms and 10–20\" more expected across the Northern Rockies through Sunday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
-    {"place": "Revelstoke", "region": "British Columbia", "why": "Interior BC is in line for 10–20\" through Sunday, with a deeper storm due late week into the weekend. Opening was postponed, so check it's open.", "source": "OpenSnow Powder Chase", "url": "https://opensnow.com/dailysnow/chase/post/45642"},
-    {"place": "Lake Louise", "region": "Alberta", "why": "23\" in five days to Dec 15 and the deep western Canada storm pattern continues into the weekend.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
-    {"place": "Steamboat", "region": "Colorado", "why": "24\" in five days, but it warms midweek. A strong cold front late weekend brings the coldest air of the season and favors Colorado early next week.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
-    {"place": "Alta", "region": "Utah", "why": "23\" in five days. Snow returns Sunday night and early next week favors Utah as the cold front moves through.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"}
+    {"place": "Mt. Baker", "region": "Washington", "why": "Back-to-back powder days: 8–14\" Thursday and 7–18\" Friday, with Saturday its best day. The 7-day total is an uncertain 18–46\". It was listed as closed until Dec 18, so check it's open.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "4–11\" this week, mostly Saturday and Monday, on top of 31\" at Grand Targhee in the five days to Dec 15. Gusts could reach 73 mph Monday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "An uncertain 2–13\" this week. Interior BC is in the storm track through Sunday. Its opening was postponed, so check it's open.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Big Sky", "region": "Montana · on your route", "why": "3–6\" this week after 23\" in the five days to Dec 15. Gusts are in the 50s Sunday and Monday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
+    {"place": "Lake Louise", "region": "Alberta · on your route", "why": "2–6\" this week, mostly Friday, after 23\" in five days. Banff Sunshine gets 2–5\". Highs are in the teens.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Steamboat", "region": "Colorado", "why": "Dry and warmer Thursday through Monday, then a storm Monday night brings 3–6\" and soft or powder turns on Tuesday, Dec 22.", "source": "OpenSnow Steamboat", "url": "https://opensnow.com/dailysnow/steamboat/post/45676"}
   ],
-  "note": "The deepest totals this week are in the Cascades (1–3 ft). On the route, the northern stops get the most snow through Sunday; Colorado and Utah get theirs around Dec 21."
+  "note": "Alta is dry until a cold front Monday (2–5\" for the week). No fresh forecasts were found for RED, Sun Peaks, Silver Star or Panorama; interior BC is in the storm track through Sunday."
 }
