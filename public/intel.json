@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-17T12:34:07Z",
-  "headline": "Mt. Baker gets pounded; Jackson Hole is the route's best bet",
+  "updated": "2026-12-18T12:34:19Z",
+  "headline": "Cascades stack up; Revelstoke is the route's Saturday powder pick",
   "picks": [
-    {"place": "Mt. Baker", "region": "Washington", "why": "Back-to-back powder days: 8–14\" Thursday and 7–18\" Friday, with Saturday its best day. The 7-day total is an uncertain 18–46\". It was listed as closed until Dec 18, so check it's open.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "4–11\" this week, mostly Saturday and Monday, on top of 31\" at Grand Targhee in the five days to Dec 15. Gusts could reach 73 mph Monday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "An uncertain 2–13\" this week. Interior BC is in the storm track through Sunday. Its opening was postponed, so check it's open.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Big Sky", "region": "Montana · on your route", "why": "3–6\" this week after 23\" in the five days to Dec 15. Gusts are in the 50s Sunday and Monday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45667"},
-    {"place": "Lake Louise", "region": "Alberta · on your route", "why": "2–6\" this week, mostly Friday, after 23\" in five days. Banff Sunshine gets 2–5\". Highs are in the teens.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Steamboat", "region": "Colorado", "why": "Dry and warmer Thursday through Monday, then a storm Monday night brings 3–6\" and soft or powder turns on Tuesday, Dec 22.", "source": "OpenSnow Steamboat", "url": "https://opensnow.com/dailysnow/steamboat/post/45676"}
+    {"place": "Mt. Baker", "region": "Washington", "why": "27\" reported in five days to Dec 17, then 8–16\" Friday. Saturday is its best day, and the week totals an uncertain 18–42\". Check it's open.", "source": "OpenSnow / OnTheSnow", "url": "https://opensnow.com/dailysnow/usandcanada/post/45722"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "22–33 cm (about 9–13\") through Saturday afternoon. 12–19 cm falls Friday night as snow levels drop below the base, so Saturday morning is the call. Its opening was postponed, so check it's open.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-favors-revelstoke-for-saturday-powder/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "Grand Targhee next door got 28\" in five days to Dec 17. Jackson gets 4–10\" more, mostly Saturday and Monday, with gusts up to 75 mph Monday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Lake Louise", "region": "Alberta · on your route", "why": "4–5 cm by 8 am Friday plus 6–8 cm during the day, so it should be dry by afternoon. Banff Sunshine gets 4–6\" this week, then highs near zero °F Wednesday.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-bc-alberta-storm-favors-revelstoke-for-saturday-powder/"},
+    {"place": "Big Sky", "region": "Montana · on your route", "why": "20\" in five days to Dec 17, with 2–8\" more and gusts in the 50s and 60s Saturday through Monday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Alta", "region": "Utah", "why": "22\" in five days to Dec 17. Dry through Sunday, then a cold front Monday brings 2–4\", or 2–9\" by Wednesday, with highs near 5°F.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
   ],
-  "note": "Alta is dry until a cold front Monday (2–5\" for the week). No fresh forecasts were found for RED, Sun Peaks, Silver Star or Panorama; interior BC is in the storm track through Sunday."
+  "note": "RED got 6–8 cm by Friday morning, with a second round possible Sunday. Steamboat (20\" in five days) gets 3–4\" Tuesday. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
 }
