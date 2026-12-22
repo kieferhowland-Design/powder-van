@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-21T12:34:02Z",
-  "headline": "Baker got 52 inches; RED is the route's Monday powder pick",
+  "updated": "2026-12-22T12:34:02Z",
+  "headline": "Colorado powder Tuesday; Jackson Hole loads up for Christmas",
   "picks": [
-    {"place": "Mt. Baker", "region": "Washington", "why": "52\" reported in five days to Dec 20, the most in North America. The Cascades get 1–2 feet more by Christmas, with a powder day on Christmas Day.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45799"},
-    {"place": "RED Mountain", "region": "British Columbia · on your route", "why": "24–32 cm (about 10–13\") of light snow, nearly all of it down by 8 am Monday. The trees will hold the best of it as the wind picks up.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-24-32-cm-at-red-mountain-by-monday-in-bc-alberta/"},
-    {"place": "Sunshine Village", "region": "Alberta · on your route", "why": "11–14 cm by Monday morning plus 3–4 cm during the day. Highs near -20°C Tuesday and Wednesday keep it light.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-24-32-cm-at-red-mountain-by-monday-in-bc-alberta/"},
-    {"place": "Lake Louise", "region": "Alberta · on your route", "why": "16\" reported in five days to Dec 20, plus 6–7 cm overnight into Monday. Cold and dry Tuesday and Wednesday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45799"},
-    {"place": "Alta", "region": "Utah", "why": "A cold front brings 2–8\" through Tuesday, its best day, and an uncertain 4–14\" for the week. Wednesday highs near zero.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Steamboat", "region": "Colorado", "why": "4–8\" from Monday's cold front into Tuesday, then a bitter Wednesday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
+    {"place": "Snowmass", "region": "Colorado", "why": "7–10\" by 8 am Tuesday, a light layer as the wind dies after midnight, then 2–3\" more during the day for 10–14\".", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-colorado-powder-tuesday-with-up-to-14-inches-through-wednesday/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "An uncertain 6–20\" this week, most of it Christmas Day and the weekend. It's the route's best bet for the holiday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Steamboat", "region": "Colorado", "why": "7–10\" Monday through Thursday, with the snow line well below the base. Wednesday is bitter, with highs near zero.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-colorado-powder-tuesday-with-up-to-14-inches-through-wednesday/"},
+    {"place": "Palisades Tahoe", "region": "California", "why": "A windy Christmas Day storm starts a two-day dump: 21–36\" for the week, best on Sunday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Alta", "region": "Utah", "why": "3–6\" through Wednesday, best Tuesday. A few more inches on Christmas Day make an uncertain 3–11\" for the week.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "4–9\" this week after Sunday night's storm.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
   ],
-  "note": "Revelstoke gets 7–9 cm through Tuesday, Jackson Hole an uncertain 3–11\" this week and Big Sky 3–6\". No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
+  "note": "Big Sky gets 3–5\", Sunshine 2–4\" Monday and Lake Louise up to 4\", then deep cold (highs near 0°F). No fresh numbers were found for RED, Sun Peaks, Silver Star or Panorama."
 }
