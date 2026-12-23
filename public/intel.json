@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-22T12:34:02Z",
-  "headline": "Colorado powder Tuesday; Jackson Hole loads up for Christmas",
+  "updated": "2026-12-23T12:34:11Z",
+  "headline": "Baker buried for Christmas; Revelstoke is the route's Christmas Eve pick",
   "picks": [
-    {"place": "Snowmass", "region": "Colorado", "why": "7–10\" by 8 am Tuesday, a light layer as the wind dies after midnight, then 2–3\" more during the day for 10–14\".", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-colorado-powder-tuesday-with-up-to-14-inches-through-wednesday/"},
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "An uncertain 6–20\" this week, most of it Christmas Day and the weekend. It's the route's best bet for the holiday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Steamboat", "region": "Colorado", "why": "7–10\" Monday through Thursday, with the snow line well below the base. Wednesday is bitter, with highs near zero.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-colorado-powder-tuesday-with-up-to-14-inches-through-wednesday/"},
-    {"place": "Palisades Tahoe", "region": "California", "why": "A windy Christmas Day storm starts a two-day dump: 21–36\" for the week, best on Sunday.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Alta", "region": "Utah", "why": "3–6\" through Wednesday, best Tuesday. A few more inches on Christmas Day make an uncertain 3–11\" for the week.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "4–9\" this week after Sunday night's storm.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
+    {"place": "Mt. Baker", "region": "Washington", "why": "4–8\" Wednesday, then 7–13\" on Christmas Eve, for 21–30\" this week. Christmas Day is the best day.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "15–22 cm (about 6–9\") by early Saturday, with little wind: 4–6 cm by 8 am Thursday, 6–9 cm more by 4 pm and 4–6 cm by Christmas morning. Thursday afternoon and Christmas morning look best.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-christmas-eve-powder-favors-interior-british-columbia-over-alberta/"},
+    {"place": "RED Mountain", "region": "British Columbia · on your route", "why": "11–16 cm, mostly by Thursday evening, so it could rival Revelstoke Thursday afternoon. How much moisture reaches the border is uncertain.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-christmas-eve-powder-favors-interior-british-columbia-over-alberta/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "4–6\" of very light snow Christmas afternoon into Saturday, with Saturday morning the best bet. 7–12\" through Monday, and Grand Targhee 9–15\".", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-christmas-powder-in-idaho-leads-the-northern-rockies-mt-wy-id/"},
+    {"place": "Palisades Tahoe", "region": "California", "why": "Powder days Friday and Saturday: an uncertain 3–19\" on Christmas Day and 6–17\" Saturday, for 16–32\" this week. Very strong wind could close upper lifts.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Alta", "region": "Utah", "why": "1–2\" Tuesday, then up to 4\" more on Christmas Day and again Sunday, for 2–8\" this week. Wednesday highs near 0°F.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
   ],
-  "note": "Big Sky gets 3–5\", Sunshine 2–4\" Monday and Lake Louise up to 4\", then deep cold (highs near 0°F). No fresh numbers were found for RED, Sun Peaks, Silver Star or Panorama."
+  "note": "Alberta stays mostly dry: Lake Louise 4–7 cm and Sunshine 3–5 cm through Saturday. Big Sky gets 2–4\" and Steamboat 4–6\" this week. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
 }
