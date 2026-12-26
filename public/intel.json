@@ -1,13 +1,12 @@
 {
-  "updated": "2026-12-25T12:34:10Z",
-  "headline": "Christmas powder at Baker; Revelstoke is the route's holiday pick",
+  "updated": "2026-12-26T12:34:11Z",
+  "headline": "Baker reloads for Sunday; Jackson Hole is the route's Saturday call",
   "picks": [
-    {"place": "Mt. Baker", "region": "Washington", "why": "12–16\" forecast for Christmas Eve, and Christmas Day is the best day as the wind drops. 3–10\" more Saturday, for an uncertain 20–40\" this week.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "15–22 cm (about 6–9\") of light snow with little wind by early Saturday. Christmas Day is the best day.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-christmas-eve-powder-favors-interior-british-columbia-over-alberta/"},
-    {"place": "Palisades Tahoe", "region": "California", "why": "3–7\" on Christmas Day, then 11–19\" Saturday, with Sunday the calm pick. A bigger storm runs from Tuesday through New Year's Eve.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "8–11\" through Sunday. 2–3\" of very light snow Friday evening makes early Saturday the time to go, and Grand Targhee gets 10–14\".", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-16-inches-in-idaho-through-sunday-as-two-storms-cross-the-northern-rockies-mt-wy-id/"},
-    {"place": "RED Mountain", "region": "British Columbia · on your route", "why": "11–16 cm forecast, mostly by Thursday evening. How much moisture reaches that far south is uncertain.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-christmas-eve-powder-favors-interior-british-columbia-over-alberta/"},
-    {"place": "Alta", "region": "Utah", "why": "Up to 3\" on Christmas Day and 1–3\" Sunday, 2–9\" for the week.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
+    {"place": "Mt. Baker", "region": "Washington", "why": "15–20\" Friday through Sunday: 4–5\" during Saturday's ski day, then 8–11\" more by Sunday morning, which is the time to go.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-pacific-northwest-weekend-storm-favors-sunday-powder-turns/"},
+    {"place": "Palisades Tahoe", "region": "California", "why": "Saturday's windy storm brings 14–19\" by Sunday morning, so Sunday is the calm powder day. A bigger storm follows Tuesday through New Year's.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-19-inches-for-californias-tahoe-region-by-sunday/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "2–3\" of very light snow Friday evening, so catch it early Saturday before the wind returns. 8–11\" through Sunday, and Grand Targhee gets 10–14\".", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-16-inches-in-idaho-through-sunday-as-two-storms-cross-the-northern-rockies-mt-wy-id/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "Christmas Day was its best day, with 4–8\" for the week. Fernie, south of the route, reported 39\" in five days to Dec 24.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Alta", "region": "Utah", "why": "Snowbird next door reported 21\" in five days to Dec 24. Alta gets 1–3\" more Sunday.", "source": "OpenSnow US + Canada", "url": "https://opensnow.com/dailysnow/usandcanada/post/45915"}
   ],
-  "note": "Big Sky gets 3–4\" through Sunday and Steamboat 2–7\" this week. Lake Louise and Sunshine stay cold and mostly dry. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
+  "note": "Big Sky gets 3–4\" through Sunday and Steamboat a few inches this weekend. Lake Louise and Sunshine stay mostly dry. No fresh numbers were found for RED, Sun Peaks, Silver Star or Panorama."
 }
