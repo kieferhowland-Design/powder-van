@@ -1,12 +1,13 @@
 {
-  "updated": "2026-12-27T12:34:17Z",
-  "headline": "Sierra and Sun Valley load up; Jackson Hole leads the route",
+  "updated": "2026-12-28T12:34:09Z",
+  "headline": "Sierra gets feet by New Year's; Jackson Hole leads the route",
   "picks": [
-    {"place": "Mt. Baker", "region": "Washington", "why": "8–11\" Saturday night on top of 4–5\" during the day, so this morning is the powder day. 15–20\" for the storm.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-pacific-northwest-weekend-storm-favors-sunday-powder-turns/"},
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "About 4\" of light snow by 8 am Sunday. Then 10–18\" Wednesday night through Friday, colder and less windy, for 14–23\" through New Year's Day.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-sun-valley-leads-the-northern-rockies-with-20-35-inches-midweek/"},
-    {"place": "Sun Valley", "region": "Idaho", "why": "4–5\" of light snow Sunday morning, then a wet Pacific storm brings 20–35\" by Friday night, for 24–40\" this week.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-sun-valley-leads-the-northern-rockies-with-20-35-inches-midweek/"},
-    {"place": "Mammoth Mountain", "region": "California", "why": "Sunny Sunday, then an atmospheric river starts Tuesday afternoon with very heavy snow through Thursday. Tahoe gets the same storms through New Year's.", "source": "OpenSnow Mammoth", "url": "https://opensnow.com/dailysnow/mammoth/post/45950"},
-    {"place": "Big Sky", "region": "Montana · on your route", "why": "2–3\" Sunday, though wind strips the exposed slopes. 5–7\" through New Year's Day.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-sun-valley-leads-the-northern-rockies-with-20-35-inches-midweek/"}
+    {"place": "Kirkwood", "region": "California", "why": "56–78\" over seven days: 22–36\" Wednesday and 14–29\" New Year's Eve, the best day. Palisades Tahoe gets 45–83\", though one model brings rain to its lower slopes.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Sun Valley", "region": "Idaho", "why": "Three powder days in a row, Wednesday through New Year's Day, for 18–27\" this week. New Year's Day is the best.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "6–16\" this week, a few inches each day Wednesday through Friday. Big Sky stays mostly dry at 1–4\".", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "RED Mountain", "region": "British Columbia · on your route", "why": "14–22 cm from Tuesday afternoon through Thursday morning, much of it during the day Wednesday with little wind.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-the-week-ahead-in-western-north-america-several-feet-for-the-sierra-midweek/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "2–6\", most of it from Wednesday night on, then soft snow through Thursday in unusually calm weather.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-the-week-ahead-in-western-north-america-several-feet-for-the-sierra-midweek/"},
+    {"place": "Alta", "region": "Utah", "why": "An uncertain 6–24\" this week. New Year's Eve could bring anywhere from nothing to a foot, then 2–6\" Saturday makes Sunday a good day.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"}
   ],
-  "note": "No fresh forecasts were found for the BC and Alberta stops, Alta or Steamboat today. Check back Monday."
+  "note": "A special avalanche warning covers the BC Interior and Canadian Rockies through Dec 28. Lake Louise and Sunshine get up to 2\". Steamboat stays dry until 2–6\" on Jan 3. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
 }
