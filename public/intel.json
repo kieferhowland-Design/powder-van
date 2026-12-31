@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-30T12:34:09Z",
-  "headline": "Kirkwood peaks today; Jackson Hole is the route's New Year's pick",
+  "updated": "2026-12-31T12:34:22Z",
+  "headline": "Jackson Hole is the place to be: up to 26 inches",
   "picks": [
-    {"place": "Kirkwood", "region": "California", "why": "26–46\" today, the heaviest day, and 41–66\" over three days. New Year's Eve is the best day, with 76–105\" over the week. Expect upper-lift closures in strong wind.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Alta", "region": "Utah", "why": "29–47\" Wednesday through Sunday. Thursday night is the heaviest stretch, and a colder wave sets up a very good Sunday morning.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-utahs-cottonwoods-could-see-29-47-inches-by-sunday/"},
-    {"place": "Sun Valley", "region": "Idaho", "why": "A powder day Wednesday with 6–15\", then more Friday and Saturday, for 19–28\" this week. New Year's Eve is its best day.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "2–7\" Wednesday and 2–6\" New Year's Eve, 6–15\" for the week. New Year's Day is the day to go.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
-    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "14–20 cm through Friday, with colder snow Wednesday night, so Thursday morning could be the best of the week.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-22-cm-in-bc-alberta-by-thursday"},
-    {"place": "RED Mountain", "region": "British Columbia · on your route", "why": "The pick for Wednesday: 8–11 cm by 8 am and 6–8 cm during the day, 16–22 cm for the storm.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-22-cm-in-bc-alberta-by-thursday"}
+    {"place": "Jackson Hole", "region": "Wyoming · on your route", "why": "7–9\" by 8 am Thursday, 2–3\" during the day and 4–5\" Thursday night, for 19–26\" through Monday. Friday morning could ski just as deep with much less wind.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-tetons-lead-the-northern-rockies-mt-wy-id-with-up-to-26-inches-into-monday/"},
+    {"place": "Alta", "region": "Utah", "why": "New Year's Eve is the snowiest day, with an uncertain 2–19\", and New Year's Day is the pick. 12–40\" for the week.", "source": "OnTheSnow Snow Before You Go", "url": "https://www.onthesnow.com/news/snow-before-you-go/"},
+    {"place": "Kirkwood", "region": "California", "why": "20\" reported by Wednesday morning (Sierra-at-Tahoe got 32\"), with 8–16\" more on New Year's Eve. Most Tahoe resorts were closed Wednesday, and a blizzard warning runs until 4 am Saturday.", "source": "SnowBrains", "url": "https://snowbrains.com/donner-summit-blizzard-video-tahoe-snow-totals/"},
+    {"place": "Sun Valley", "region": "Idaho", "why": "7–18\" Wednesday and 15–22\" through Monday. New Year's Eve is the best day.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-tetons-lead-the-northern-rockies-mt-wy-id-with-up-to-26-inches-into-monday/"},
+    {"place": "Big Sky", "region": "Montana · on your route", "why": "A windblown 3–4\" by Thursday morning and 7–10\" through Monday.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-tetons-lead-the-northern-rockies-mt-wy-id-with-up-to-26-inches-into-monday/"},
+    {"place": "Revelstoke", "region": "British Columbia · on your route", "why": "9–14 cm by 8 am Thursday with very light wind, 14–20 cm for the storm.", "source": "SnowBrains", "url": "https://snowbrains.com/snowbrains-forecast-up-to-22-cm-in-bc-alberta-by-thursday/"}
   ],
-  "note": "Big Sky stays mostly dry at 3–5\". Lake Louise and Sunshine get 1–2\", with lows near zero °F. Steamboat gets 4–10\" this week, mostly Sunday, and Monday is its best day. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
+  "note": "RED got the storm first Wednesday (16–22 cm in all). Sunshine gets 1–4\" and Lake Louise up to 2\", then frigid. Steamboat gets 2–7\" Sunday, with Monday its best day. No fresh numbers were found for Sun Peaks, Silver Star or Panorama."
 }
